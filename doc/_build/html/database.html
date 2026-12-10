@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basics &mdash; Matrix Depot: A Test Matrix Collection</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Interface to Test Collections" href="interface.html" />
+    <link rel="prev" title="Usage" href="usage.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> Matrix Depot
+          </a>
+              <div class="version">
+                1.0
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Basics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#matrix-names">Matrix Names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#patterns">Patterns</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interface.html">Interface to Test Collections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrices.html">Matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graphs.html">Random Graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="regu.html">Test Problems for Regularization Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties.html">Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user.html">Adding New Matrix Generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Matrix Depot</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>Basics</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/database.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="basics">
+<h1>Basics<a class="headerlink" href="#basics" title="Permalink to this headline">¶</a></h1>
+<p>MatrixDepot is a collection of matrix centric problems from different sources.
+Locally defined problems are generated in the local machine. They need parameters, for example the dimensions, to specify a matrix.
+Remote problems are accessing one of 2 remote repositories, the Suite Sparse Matrix Collection, and the Matrix Market Collection.
+In both cases, the matrices and additional data are cached on the local disk.</p>
+<section id="matrix-names">
+<h2>Matrix Names<a class="headerlink" href="#matrix-names" title="Permalink to this headline">¶</a></h2>
+<p>Each problem has a canonical name in the form of a relative pathname.
+For the local problems, the name contains no slash <cite>/</cite>. Example: <cite>“vand”</cite>.
+For the Suite Sparse Collection, the name contains one slash. Example: <cite>“HB/ash219”</cite>.
+For the Matrix Markt Collection, the name contains two slashes. Example: <cite>“Harwell-Boeing/smtape/ash219”</cite>.</p>
+<p>Each canonical name is mapped to a <cite>MatrixData</cite> object by the call <cite>data::MatrixData = MatrixDepot.mdata(name::String)</cite>.
+The name can be recovered by <cite>name::String = MatrixDepot.filename(data::MatrixData)</cite>.</p>
+<p>Besides the name, within each category, the problems have integer identifiers, counting from 1. (<cite>data.id</cite>)</p>
+</section>
+<section id="patterns">
+<h2>Patterns<a class="headerlink" href="#patterns" title="Permalink to this headline">¶</a></h2>
+<p>A pattern is a way to define a subset of the matrices contained in the database.
+While patterns were originally were restricted to search patterns in the matrix names, they allow now filtering by many matrix properties.</p>
+<p>Patterns are typically used as arguments to <cite>mdlist(pattern)</cite>, which returns a vector of known matrix names matching the pattern.
+Each pattern can be mapped to the characteristic function of the subset, it represents via <cite>f = charfun(pattern)</cite>. This way <cite>f(name)</cite> returns
+true iff <cite>name</cite> is element of the subset.</p>
+<p>Name patterns:</p>
+<ul class="simple">
+<li><p>Pure strings (not containing special characters <cite>‘*’</cite>, <cite>‘?’</cite>, <cite>‘[’</cite>, <cite>‘]’</cite>)
+They exactly match a canonical name.</p></li>
+<li><p>Shell pattern strings (the special characters are interpreted like in a shell, <cite>“**”</cite> also matches <cite>‘/’</cite>)</p></li>
+<li><p>Regular expressions (e.g. <cite>r”^v.*d$”</cite>, applied to the name)</p></li>
+<li><p>Integer filters (<cite>builtin(1)</cite>, <cite>user(:)</cite>, <cite>sp(2800:2810)</cite>, <cite>mm(1,2,5:7)</cite>), using the integer identifiers</p></li>
+<li><p>Forcing collection filters (<cite>sp(“H*/*/1*”)</cite>, <cite>mm(“HB/1*”)</cite>), which find the corresponding matrix of the alternative collection, if that exists.</p></li>
+<li><p>Predefined predicate functions (actually every function <cite>f(::MatrixData)::Boolean</cite> works.)</p></li>
+<li><ul>
+<li><p>isboolean, isinteger, isreal, iscomplex – (element type - boolean == pattern)</p></li>
+</ul>
+</li>
+<li><ul>
+<li><p>isgeneral, issymmetric, ishermitian, isskew – (matrix symmetry)</p></li>
+</ul>
+</li>
+<li><ul>
+<li><p>isbuiltin, isuser, islocal, isremote, isloaded, isunloaded – (status)</p></li>
+</ul>
+</li>
+<li><ul>
+<li><p>issvdok – (are svd data available?)</p></li>
+</ul>
+</li>
+<li><ul>
+<li><p>keyword(string expression) – (single keyword or keywords connected with <cite>&amp;</cite> or <cite>|</cite>)</p></li>
+</ul>
+</li>
+<li><ul>
+<li><p>hasdata(symbol) – (are data with that name available? <cite>mdlist(hasdata(:b))</cite> –&gt; <cite>mdopen(…).b</cite>)</p></li>
+</ul>
+</li>
+<li><ul>
+<li><p>&#64;pred(expression) – (expressions can access all matrix properties, example <cite>&#64;pred(1000 &lt;= m &lt; 2000)</cite>)</p></li>
+</ul>
+</li>
+</ul>
+<p>Examples:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">mdlist</span><span class="p">(</span><span class="s2">&quot;Sorensen/Linux_call_graph&quot;</span><span class="p">)</span>
+<span class="mi">1</span><span class="o">-</span><span class="n">element</span> <span class="n">Vector</span><span class="p">{</span><span class="n">String</span><span class="p">}:</span>
+ <span class="s2">&quot;Sorensen/Linux_call_graph&quot;</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="usage.html" class="btn btn-neutral float-left" title="Usage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="interface.html" class="btn btn-neutral float-right" title="Interface to Test Collections" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016, Weijian Zhang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

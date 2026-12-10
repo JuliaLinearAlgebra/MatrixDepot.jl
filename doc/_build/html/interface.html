@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interface to Test Collections &mdash; Matrix Depot: A Test Matrix Collection</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Matrices" href="matrices.html" />
+    <link rel="prev" title="Data Base" href="database.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> Matrix Depot
+          </a>
+              <div class="version">
+                1.0
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="database.html">Data Base</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Interface to Test Collections</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#interface-to-the-suitesparse-matrix-collection-formerly-ufl-collection">Interface to the SuiteSparse Matrix Collection (formerly UFL collection)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interface-to-nist-matrix-market">Interface to NIST Matrix Market</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#matrix-identification-patterns">Matrix Identification (Patterns)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="matrices.html">Matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graphs.html">Random Graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="regu.html">Test Problems for Regularization Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties.html">Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user.html">Adding New Matrix Generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Matrix Depot</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>Interface to Test Collections</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/interface.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="interface-to-test-collections">
+<span id="interfaces"></span><h1>Interface to Test Collections<a class="headerlink" href="#interface-to-test-collections" title="Permalink to this headline">¶</a></h1>
+<p>The internal database is loaded automatically when using the module:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">using</span> <span class="n">MatrixDepot</span>
+<span class="p">[</span> <span class="n">Info</span><span class="p">:</span> <span class="n">verify</span> <span class="n">download</span> <span class="n">of</span> <span class="n">index</span> <span class="n">files</span><span class="o">...</span>
+<span class="p">[</span> <span class="n">Info</span><span class="p">:</span> <span class="n">reading</span> <span class="n">database</span>
+<span class="p">[</span> <span class="n">Info</span><span class="p">:</span> <span class="n">adding</span> <span class="n">metadata</span><span class="o">...</span>
+<span class="p">[</span> <span class="n">Info</span><span class="p">:</span> <span class="n">adding</span> <span class="n">svd</span> <span class="n">data</span><span class="o">...</span>
+<span class="p">[</span> <span class="n">Info</span><span class="p">:</span> <span class="n">writing</span> <span class="n">database</span>
+<span class="p">[</span> <span class="n">Info</span><span class="p">:</span> <span class="n">used</span> <span class="n">remote</span> <span class="n">sites</span> <span class="n">are</span> <span class="n">sparse</span><span class="o">.</span><span class="n">tamu</span><span class="o">.</span><span class="n">edu</span> <span class="k">with</span> <span class="n">MAT</span> <span class="n">index</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">nist</span><span class="o">.</span><span class="n">gov</span> <span class="k">with</span> <span class="n">HTML</span> <span class="n">index</span>
+</pre></div>
+</div>
+<section id="interface-to-the-suitesparse-matrix-collection-formerly-ufl-collection">
+<h2>Interface to the SuiteSparse Matrix Collection (formerly UFL collection)<a class="headerlink" href="#interface-to-the-suitesparse-matrix-collection-formerly-ufl-collection" title="Permalink to this headline">¶</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">M</span> <span class="pre">=</span> <span class="pre">matrixdepot(NAME)</span></code> or <code class="docutils literal notranslate"><span class="pre">md</span> <span class="pre">=</span> <span class="pre">mdopen(NAME);</span> <span class="pre">M</span> <span class="pre">=</span> <span class="pre">md.A</span></code>, where <code class="docutils literal notranslate"><span class="pre">NAME</span></code>
+is <code class="docutils literal notranslate"><span class="pre">collection_name/matrix_name</span></code>, to download a test matrix from the
+SuiteSparse Matrix Collection:
+<a class="reference external" href="https://sparse.tamu.edu/">https://sparse.tamu.edu/</a></p>
+<p>For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">md</span> <span class="o">=</span> <span class="n">mdopen</span><span class="p">(</span><span class="s2">&quot;SNAP/web-Google&quot;</span><span class="p">)</span>
+<span class="n">PG</span> <span class="n">SNAP</span><span class="o">/</span><span class="n">web</span><span class="o">-</span><span class="n">Google</span><span class="p">(</span><span class="c1">#2301)  916428x916428(5105039) 2002 [A] &#39;Directed Graph&#39; [Web graph from Google]()</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">listnames(&quot;*/*&quot;)</span></code> displays all the matrix names in the
+collection, including the newly downloaded matrices. All the matrix
+data can be found by <code class="docutils literal notranslate"><span class="pre">listnames(&quot;**&quot;)</span></code>.</p>
+</aside>
+<p>If the matrix name is unique in the collections, we could also use
+<code class="docutils literal notranslate"><span class="pre">matrixdepot(&quot;**/matrix_name&quot;)</span></code> to download the data. If more than
+one matrix has the same name, an error is thrown.</p>
+<p>When download is complete, we can check matrix information using:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; mdinfo(md) # - or mdinfo(&quot;SNAP/web-Google&quot;)
+SNAP/web-Google
+≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+MatrixMarket matrix coordinate pattern general
+
+──────────────────────────────────────────────────────────────────────
+
+  •    UF Sparse Matrix Collection, Tim Davis
+
+  •    http://www.cise.ufl.edu/research/sparse/matrices/SNAP/web-Google
+
+  •    name: SNAP/web-Google
+
+  •    [Web graph from Google]
+
+  •    id: 2301
+
+  •    date: 2002
+
+  •    author: Google
+
+  •    ed: J. Leskovec
+
+  •    fields: name title A id date author ed kind notes
+
+  •    kind: directed graph
+
+───────────────────────────────────────────────────────────────────────
+...
+</pre></div>
+</div>
+<p>and generate it by accessing the field <code class="docutils literal notranslate"><span class="pre">A</span></code>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; M = md.A
+916428×916428 SparseMatrixCSC{Bool,Int64} with 5105039 stored entries:
+  [11343 ,      1]  =  true
+  [11928 ,      1]  =  true
+  [15902 ,      1]  =  true
+  [29547 ,      1]  =  true
+  [30282 ,      1]  =  true
+  ⋮
+  [788476, 916427]  =  true
+  [822938, 916427]  =  true
+  [833616, 916427]  =  true
+  [417498, 916428]  =  true
+  [843845, 916428]  =  true
+</pre></div>
+</div>
+<p>You can convert the boolean pattern matrix to integer by <code class="docutils literal notranslate"><span class="pre">M</span> <span class="pre">*</span> <span class="pre">1</span></code>.</p>
+<p>The metadata of a given matrix can be obtained by accessing properties of <code class="docutils literal notranslate"><span class="pre">md</span></code>
+or <code class="docutils literal notranslate"><span class="pre">md.data</span></code>.</p>
+<p>Which properties are available is shown in the <code class="docutils literal notranslate"><span class="pre">MatrixDescriptor</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">md</span> <span class="o">=</span> <span class="n">mdopen</span><span class="p">(</span><span class="s2">&quot;TKK/t520&quot;</span><span class="p">)</span>
+<span class="p">(</span><span class="n">IS</span> <span class="n">TKK</span><span class="o">/</span><span class="n">t520</span><span class="p">(</span><span class="c1">#1908)  5563x5563(286341/145952) 2008 [A, b, coord] &#39;Structural Problem&#39; [T-beam, L = 520 mm, Quadratic four node DK type elements.  R Kouhia]()</span>
+</pre></div>
+</div>
+<p>and also by the special function <code class="docutils literal notranslate"><span class="pre">metasymbols</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">metasymbols</span><span class="p">(</span><span class="n">md</span><span class="p">)</span>
+<span class="p">(:</span><span class="n">A</span><span class="p">,</span> <span class="p">:</span><span class="n">b</span><span class="p">,</span> <span class="p">:</span><span class="n">coord</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>You can obtain the metatdata <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, and <code class="docutils literal notranslate"><span class="pre">coord</span></code> by:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; md.coord
+5563×3 Array{Float64,2}:
+0.0   0.0   0.0
+0.0   0.0   0.0
+⋮
+520.0  50.0  15.0
+520.0  50.0  15.0
+</pre></div>
+</div>
+<p>When you access a single matrix with <code class="docutils literal notranslate"><span class="pre">matrixdepot(pattern)</span></code> or <code class="docutils literal notranslate"><span class="pre">mdopen(pattern)</span></code>
+the full matrix data are dowloaded implicitly in the background, if not yet available
+on the local disk cache.</p>
+<p>When you access matrix information with <code class="docutils literal notranslate"><span class="pre">mdinfo(pattern)</span></code> for one or more matrices,
+the header data of the matrix are downloaded implicitly, if not yet available on the
+local disk cache.</p>
+<p>It is also possible to dowload a bulk of matrix data by <code class="docutils literal notranslate"><span class="pre">MatrixDepot.loadinfo(pattern)</span></code>
+and <code class="docutils literal notranslate"><span class="pre">MatrixDepot.load(pattern)</span></code> to populate the disk cache in advance of usage.
+If you want to access the Singular Value Decomposition (svd) data available for quite a
+few of the Suite Sparse collection, you explicitly have to use
+<code class="docutils literal notranslate"><span class="pre">MatrixDepot.loadsvd(pattern)</span></code>.</p>
+<p>The following example demonstrates how to access SVD data (derived from singular
+value decomposition of the matrix). The predicate <code class="docutils literal notranslate"><span class="pre">issvdok</span></code> selects all
+matrices which have SVD data loaded.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; mdlist(issvdok &amp; @pred(5900 &lt;= n &lt; 6000))
+8-element Array{String,1}:
+&quot;AG-Monien/ukerbe1&quot;
+&quot;Cote/mplate&quot;
+&quot;HB/man_5976&quot;
+&quot;Hamrle/Hamrle2&quot;
+&quot;JGD_Homology/cis-n4c6-b4&quot;
+&quot;JGD_Homology/n4c6-b4&quot;
+&quot;Schenk_IBMNA/c-32&quot;
+&quot;TOKAMAK/utm5940&quot;
+
+julia&gt; md = mdopen(&quot;AG-Monien/ukerbe1&quot;)
+(PS AG-Monien/ukerbe1(#2422)  5981x5981(15704/7852) 1998 [A, coord] &#39;2D/3D problem&#39; [2D finite element problem])()
+
+julia&gt; reshape(propertynames(md.data),11, 4)
+11×4 Array{Symbol,2}:
+:name      :ed                  :amd_vnz             :xmax
+:id        :fields              :amd_rnz             :svdok
+:metadata  :notes               :amd_flops           :norm
+:m         :nnzdiag             :ncc                 :minsv
+:n         :pattern_symmetry    :nblocks             :cond
+:nnz       :numerical_symmetry  :sprank              :rank
+:dnz       :posdef              :lowerbandwidth      :nullspace
+:kind      :isND                :upperbandwidth      :svgap
+:date      :isGraph             :rcm_lowerbandwidth  :svdstatus
+:title     :cholcand            :rcm_upperbandwidth  :svdhow
+:author    :amd_lnz             :xmin                :sv
+
+julia&gt; md.data.rank
+4108
+
+julia&gt; sv = md.data.sv
+5981-element Array{Float64,1}:
+3.131396665809681
+3.1313966657795302
+3.0773931783051283
+⋮
+3.936758260137112e-18
+1.550044427797539e-18
+7.503077983559783e-19
+8.317116401465794e-22
+</pre></div>
+</div>
+<p>For the meaning of the property names see also: <a class="reference external" href="https://sparse.tamu.edu/statistics">https://sparse.tamu.edu/statistics</a>.</p>
+</section>
+<section id="interface-to-nist-matrix-market">
+<h2>Interface to NIST Matrix Market<a class="headerlink" href="#interface-to-nist-matrix-market" title="Permalink to this headline">¶</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">M</span> <span class="pre">=</span> <span class="pre">matrixdepot(NAME)</span></code> or <code class="docutils literal notranslate"><span class="pre">md</span> <span class="pre">=</span> <span class="pre">mdopen(NAME);</span> <span class="pre">M</span> <span class="pre">=</span> <span class="pre">md.A</span></code>, where <code class="docutils literal notranslate"><span class="pre">NAME</span></code>
+is <code class="docutils literal notranslate"><span class="pre">collection</span> <span class="pre">name</span> <span class="pre">+</span> <span class="pre">'/'</span> <span class="pre">+</span> <span class="pre">set</span> <span class="pre">name</span> <span class="pre">+</span> <span class="pre">'/'</span> <span class="pre">+</span> <span class="pre">matrix</span> <span class="pre">name</span></code> to download a
+test matrix from NIST Matrix Market:
+<a class="reference external" href="http://math.nist.gov/MatrixMarket/">http://math.nist.gov/MatrixMarket/</a>. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">md</span> <span class="o">=</span> <span class="n">mdopen</span><span class="p">(</span><span class="s2">&quot;Harwell-Boeing/lanpro/nos5&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The collection-name and set-name may as always be replaced by wildcard patterns “*”,
+as long as there exists only one name matching the pattern.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">md</span> <span class="o">=</span> <span class="n">mdopen</span><span class="p">(</span><span class="s2">&quot;*/*/bp__1400&quot;</span><span class="p">)</span>
+<span class="n">download</span><span class="p">:</span><span class="o">/</span><span class="n">home</span><span class="o">/.../</span><span class="n">MatrixDepot</span><span class="o">/</span><span class="n">data</span><span class="o">/</span><span class="n">mm</span><span class="o">/</span><span class="n">Harwell</span><span class="o">-</span><span class="n">Boeing</span><span class="o">/</span><span class="n">smtape</span><span class="o">/</span><span class="n">bp__1400</span><span class="o">.</span><span class="n">mtx</span><span class="o">.</span><span class="n">gz</span>
+
+<span class="p">(</span><span class="n">RG</span> <span class="n">Harwell</span><span class="o">-</span><span class="n">Boeing</span><span class="o">/</span><span class="n">smtape</span><span class="o">/</span><span class="n">bp__1400</span><span class="p">(</span><span class="c1">#M93)  822x822(4790)  [A] &#39;&#39; []()</span>
+</pre></div>
+</div>
+<p>Checking matrix information and generating matrix data are similar to
+the above case:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; mdinfo(md) # or mdinfo(&quot;*/*/bp__1400&quot;)
+  Harwell-Boeing/smtape/bp__1400
+  ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+  MatrixMarket matrix coordinate real general
+
+  822 822 4790
+</pre></div>
+</div>
+<p>There is typically no header information in this collection besides m, n, and dnz.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; md.A # or matrixdepot(&quot;Harwell-Boeing/smtape/bp__1400&quot;)
+822x822 sparse matrix with 4790 Float64 entries:
+      [1  ,   1]  =  1.0
+      [1  ,   2]  =  0.001
+      [26 ,   2]  =  -1.0
+      [1  ,   3]  =  0.6885
+      ⋮
+      [25 , 821]  =  0.725
+      [28 , 821]  =  1.0
+      [202, 821]  =  -1.0
+      [796, 821]  =  1.0
+      [2  , 822]  =  1.0
+</pre></div>
+</div>
+</section>
+<section id="matrix-identification-patterns">
+<h2>Matrix Identification (Patterns)<a class="headerlink" href="#matrix-identification-patterns" title="Permalink to this headline">¶</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">pattern</span></code> is used to select from the available problems. There are several elementary
+and combination forms of patterns. Each pattern selects an array of matrix names
+currently found in the database. Matrix names contain zero, one or two <code class="docutils literal notranslate"><span class="pre">/</span></code> characters.</p>
+<p>Patterns can be used to select subsets or individual problems from the depot.
+They are used as arguments of the functions:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">matrixdepot</span>
+<span class="n">mdinfo</span>
+<span class="n">mdlist</span>
+<span class="n">listnames</span>
+<span class="n">listdata</span>
+<span class="n">listdir</span>     <span class="o">-</span> <span class="n">only</span> <span class="n">strings</span>
+<span class="n">mdopen</span>      <span class="o">-</span> <span class="n">single</span> <span class="n">match</span> <span class="n">required</span>
+<span class="n">MatrixDepot</span><span class="o">.</span><span class="n">loadinfo</span>
+<span class="n">MatrixDepot</span><span class="o">.</span><span class="n">loadsvd</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">AbstractString</span></code> with wildcard characters <code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">**</span></code>, and <code class="docutils literal notranslate"><span class="pre">?</span></code>.</p></li>
+</ol>
+<blockquote>
+<div><p>Here <code class="docutils literal notranslate"><span class="pre">?</span></code> stands for one arbitrary character in the matrix name excluding <code class="docutils literal notranslate"><span class="pre">/</span></code>, and <code class="docutils literal notranslate"><span class="pre">*</span></code>
+for a sequence of arbitray characters excluding <code class="docutils literal notranslate"><span class="pre">/</span></code>. <code class="docutils literal notranslate"><span class="pre">**</span></code> stands for an arbitrary
+sequence of characters including <code class="docutils literal notranslate"><span class="pre">/</span></code>.</p>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">&quot;*/???/w*&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;**/1138*&quot;</span></code></p>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>One of the integer identifiers <code class="docutils literal notranslate"><span class="pre">builtin(n)</span></code>, <code class="docutils literal notranslate"><span class="pre">user(n)</span></code>, <code class="docutils literal notranslate"><span class="pre">sp(n)</span></code>, and <code class="docutils literal notranslate"><span class="pre">mm(n)</span></code>.</p></li>
+</ol>
+<blockquote>
+<div><p>Here the respectively built-in, user-defined, suite-sparse, matrix-market problems are
+numbered. <code class="docutils literal notranslate"><span class="pre">n</span></code> may be a positive integer, a range of integers, or a list of the previous.</p>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">builtin(1,3,10:11)</span></code></p>
+</div></blockquote>
+<ol class="arabic" start="2">
+<li><p>One of the patterns for accessing alternate collection <code class="docutils literal notranslate"><span class="pre">mm(pattern),</span> <span class="pre">sp(pattern)</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">pattern</span></code> selects a matrix form the Suite Sparse, then <code class="docutils literal notranslate"><span class="pre">mm(pattern)`</span> <span class="pre">selects</span> <span class="pre">the</span>
+<span class="pre">corresponding</span> <span class="pre">matrix</span> <span class="pre">form</span> <span class="pre">Matrix</span> <span class="pre">Market.</span> <span class="pre">If</span> <span class="pre">no</span> <span class="pre">such</span> <span class="pre">matrix</span> <span class="pre">exists,</span> <span class="pre">nothing</span> <span class="pre">is</span> <span class="pre">returned.</span>
+<span class="pre">If</span> <span class="pre">the</span> <span class="pre">matrix</span> <span class="pre">selected</span> <span class="pre">by</span> <span class="pre">``pattern</span></code> is already in Matrix Market, the same matrix is returned.</p>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">sp(&quot;*/*/1138_bus&quot;)</span> <span class="pre">==</span> <span class="pre">[&quot;HB/1138_bus&quot;]</span></code>.</p>
+<p>Note:
+The matrix names may be mangled sometimes.</p>
+</li>
+</ol>
+<ol class="arabic simple" start="2">
+<li><p>A <code class="docutils literal notranslate"><span class="pre">Symbol</span></code> indicating one of the defined groups.</p></li>
+</ol>
+<blockquote>
+<div><p>Example: <code class="docutils literal notranslate"><span class="pre">:symmetric</span></code></p>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p>A <code class="docutils literal notranslate"><span class="pre">Function</span></code> (predicate of subtypes of <code class="docutils literal notranslate"><span class="pre">MatrixData</span></code>).</p></li>
+</ol>
+<blockquote>
+<div><p>Example: <code class="docutils literal notranslate"><span class="pre">data::MatrixDepot.RemoteMatrixData</span> <span class="pre">-&gt;</span> <span class="pre">data.n</span> <span class="pre">&lt;=</span> <span class="pre">100</span></code></p>
+</div></blockquote>
+<ol class="arabic simple" start="4">
+<li><p>A <code class="docutils literal notranslate"><span class="pre">&#64;pred</span></code> predicate function.</p></li>
+</ol>
+<blockquote>
+<div><p>Example: <code class="docutils literal notranslate"><span class="pre">&#64;pred(n</span> <span class="pre">&lt;=</span> <span class="pre">100)</span></code> which is a shorthand for the previous example.</p>
+</div></blockquote>
+<ol class="arabic simple" start="5">
+<li><p>One of the predefined predicate functions.</p></li>
+</ol>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">isreal,</span> <span class="pre">iscomplex,</span> <span class="pre">isinteger,</span> <span class="pre">isboolean,</span></code>
+<code class="docutils literal notranslate"><span class="pre">islocal,</span> <span class="pre">isremote,</span></code>
+<code class="docutils literal notranslate"><span class="pre">isbuiltin,</span> <span class="pre">isuser,</span> <span class="pre">isloaded,</span> <span class="pre">isunloaded,</span></code>
+<code class="docutils literal notranslate"><span class="pre">isgeneral,</span> <span class="pre">issymmetric,</span> <span class="pre">ishermitian,</span> <span class="pre">isskew,</span></code>
+<code class="docutils literal notranslate"><span class="pre">issvdok,</span> <span class="pre">isposdef</span></code></p>
+</div></blockquote>
+<ol class="arabic simple" start="6">
+<li><p>A list <code class="docutils literal notranslate"><span class="pre">AbstractVector</span></code> or disjunction of any number of all forms, meaning <code class="docutils literal notranslate"><span class="pre">OR</span></code>.</p></li>
+</ol>
+<blockquote>
+<div><p>Example: <code class="docutils literal notranslate"><span class="pre">[mm(1),</span> <span class="pre">sp(1)]</span></code> or equivalently: <code class="docutils literal notranslate"><span class="pre">mm(1)</span> <span class="pre">|</span> <span class="pre">sp(1)</span></code> (note: single <code class="docutils literal notranslate"><span class="pre">|</span></code>)</p>
+</div></blockquote>
+<ol class="arabic simple" start="7">
+<li><p>A tuple or conjuction of any number of all forms, meaning <code class="docutils literal notranslate"><span class="pre">AND</span></code>.</p></li>
+</ol>
+<blockquote>
+<div><p>Example: <code class="docutils literal notranslate"><span class="pre">(mm(:),</span> <span class="pre">&#64;pred(m</span> <span class="pre">==</span> <span class="pre">1000))</span></code> or shorter: <code class="docutils literal notranslate"><span class="pre">m(::)</span> <span class="pre">&amp;</span> <span class="pre">&#64;pred(m</span> <span class="pre">==</span> <span class="pre">1000)</span></code></p>
+</div></blockquote>
+<ol class="arabic simple" start="8">
+<li><p>The negation of any of the previous by a unary <code class="docutils literal notranslate"><span class="pre">~</span></code> and parenthesized terms</p></li>
+</ol>
+<blockquote>
+<div><p>Example: <code class="docutils literal notranslate"><span class="pre">(issymmetric</span> <span class="pre">|</span> <span class="pre">ishermitian)</span> <span class="pre">&amp;</span> <span class="pre">~isposdef</span></code></p>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="database.html" class="btn btn-neutral float-left" title="Data Base" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="matrices.html" class="btn btn-neutral float-right" title="Matrices" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016, Weijian Zhang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

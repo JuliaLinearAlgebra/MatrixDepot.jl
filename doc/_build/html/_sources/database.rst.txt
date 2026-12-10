@@ -1,0 +1,69 @@
+Basics
+=========
+
+MatrixDepot is a collection of matrix centric problems from different sources.
+Locally defined problems are generated in the local machine. They need parameters, for example the dimensions, to specify a matrix.
+Remote problems are accessing one of 2 remote repositories, the Suite Sparse Matrix Collection, and the Matrix Market Collection.
+In both cases, the matrices and additional data are cached on the local disk.
+
+Matrix Names
+------------
+
+Each problem has a canonical name in the form of a relative pathname.
+For the local problems, the name contains no slash `/`. Example: `"vand"`.
+For the Suite Sparse Collection, the name contains one slash. Example: `"HB/ash219"`.
+For the Matrix Markt Collection, the name contains two slashes. Example: `"Harwell-Boeing/smtape/ash219"`.
+
+Each canonical name is mapped to a `MatrixData` object by the call `data::MatrixData = MatrixDepot.mdata(name::String)`.
+The name can be recovered by `name::String = MatrixDepot.filename(data::MatrixData)`.
+
+Besides the name, within each category, the problems have integer identifiers, counting from 1. (`data.id`)
+
+Patterns
+--------
+
+A pattern is a way to define a subset of the matrices contained in the database.
+While patterns were originally were restricted to search patterns in the matrix names, they allow now filtering by many matrix properties.
+
+Patterns are typically used as arguments to `mdlist(pattern)`, which returns a vector of known matrix names matching the pattern.
+Each pattern can be mapped to the characteristic function of the subset, it represents via `f = charfun(pattern)`. This way `f(name)` returns
+true iff `name` is element of the subset.
+
+Name patterns:
+
+- Pure strings (not containing special characters `'*'`, `'?'`, `'['`, `']'`)
+  They exactly match a canonical name.
+
+- Shell pattern strings (the special characters are interpreted like in a shell, `"**"` also matches `'/'`)
+
+- Regular expressions (e.g. `r"^v.*d$"`, applied to the name)
+
+- Integer filters (`builtin(1)`, `user(:)`, `sp(2800:2810)`, `mm(1,2,5:7)`), using the integer identifiers
+
+- Forcing collection filters (`sp("H*/*/1*")`, `mm("HB/1*")`), which find the corresponding matrix of the alternative collection, if that exists.
+
+- Predefined predicate functions (actually every function `f(::MatrixData)::Boolean` works.)
+
+- -  isboolean, isinteger, isreal, iscomplex -- (element type - boolean == pattern)
+
+- -  isgeneral, issymmetric, ishermitian, isskew -- (matrix symmetry)
+
+- -  isbuiltin, isuser, islocal, isremote, isloaded, isunloaded -- (status)
+
+- -  issvdok -- (are svd data available?)
+
+- -  keyword(string expression) -- (single keyword or keywords connected with `&` or `|`)
+
+- -  hasdata(symbol) -- (are data with that name available? `mdlist(hasdata(:b))` --> `mdopen(...).b`)
+
+- -  @pred(expression) -- (expressions can access all matrix properties, example `@pred(1000 <= m < 2000)`)
+
+Examples::
+
+    julia> mdlist("Sorensen/Linux_call_graph")
+    1-element Vector{String}:
+     "Sorensen/Linux_call_graph"
+
+    
+
+
