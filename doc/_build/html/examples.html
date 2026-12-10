@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examples &mdash; Matrix Depot: A Test Matrix Collection</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Adding New Matrix Generators" href="user.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> Matrix Depot
+          </a>
+              <div class="version">
+                1.0
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface.html">Interface to Test Collections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrices.html">Matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graphs.html">Random Graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="regu.html">Test Problems for Regularization Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties.html">Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user.html">Adding New Matrix Generators</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#demo">Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#getting-started">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#user-defined-groups">User Defined Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#more-examples">More Examples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Matrix Depot</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>Examples</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/examples.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="examples">
+<span id="id1"></span><h1>Examples<a class="headerlink" href="#examples" title="Permalink to this headline">¶</a></h1>
+<section id="demo">
+<h2>Demo<a class="headerlink" href="#demo" title="Permalink to this headline">¶</a></h2>
+<p><a class="reference external" href="https://github.com/JuliaMatrices/MatrixDepot.jl/blob/master/doc/MatrixDepot_Demo.ipynb">IJulia Notebook</a></p>
+</section>
+<section id="getting-started">
+<h2>Getting Started<a class="headerlink" href="#getting-started" title="Permalink to this headline">¶</a></h2>
+<p>To see all the matrices in the collection, type</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; using MatrixDepot
+
+julia&gt; mdinfo()
+  Currently loaded Matrices
+  –––––––––––––––––––––––––––
+
+builtin(#)
+––––––––––– ––––––––––– ––––––––––– –––––––––––– ––––––––––– ––––––––––––– ––––––––––––
+1 baart     10 deriv2   19 gravity  28 kms       37 parter   46 rohess     55 ursell
+2 binomial  11 dingdong 20 grcar    29 lehmer    38 pascal   47 rosser     56 vand
+3 blur      12 erdrey   21 hadamard 30 lotkin    39 pei      48 sampling   57 wathen
+4 cauchy    13 fiedler  22 hankel   31 magic     40 phillips 49 shaw       58 wilkinson
+5 chebspec  14 forsythe 23 heat     32 minij     41 poisson  50 smallworld 59 wing
+6 chow      15 foxgood  24 hilb     33 moler     42 prolate  51 spikes
+7 circul    16 frank    25 invhilb  34 neumann   43 randcorr 52 toeplitz
+8 clement   17 gilbert  26 invol    35 oscillate 44 rando    53 tridiag
+9 companion 18 golub    27 kahan    36 parallax  45 randsvd  54 triw
+
+user(#)
+–––––––
+
+Groups
+––––––– ––––– ––––– ––––––– –––––– ––––––– –––––––––
+all     local eigen illcond posdef regprob symmetric
+builtin user  graph inverse random sparse
+
+Suite Sparse of
+–––––––––––– ––––
+2772         2833
+
+MatrixMarket of
+–––––––––––– –––
+488          498
+</pre></div>
+</div>
+<p>We can generate a Hilbert matrix of size 4 by typing</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">matrixdepot</span><span class="p">(</span><span class="s2">&quot;hilb&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+
+<span class="mi">4</span><span class="n">x4</span> <span class="n">Array</span><span class="p">{</span><span class="n">Float64</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+ <span class="mf">1.0</span>       <span class="mf">0.5</span>       <span class="mf">0.333333</span>  <span class="mf">0.25</span>
+ <span class="mf">0.5</span>       <span class="mf">0.333333</span>  <span class="mf">0.25</span>      <span class="mf">0.2</span>
+ <span class="mf">0.333333</span>  <span class="mf">0.25</span>      <span class="mf">0.2</span>       <span class="mf">0.166667</span>
+ <span class="mf">0.25</span>      <span class="mf">0.2</span>       <span class="mf">0.166667</span>  <span class="mf">0.142857</span>
+</pre></div>
+</div>
+<p>and generate a circul matrix of size 5 by</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">matrixdepot</span><span class="p">(</span><span class="s2">&quot;circul&quot;</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+
+<span class="mi">5</span><span class="n">x5</span> <span class="n">Array</span><span class="p">{</span><span class="n">Float64</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+ <span class="mf">1.0</span>  <span class="mf">2.0</span>  <span class="mf">3.0</span>  <span class="mf">4.0</span>  <span class="mf">5.0</span>
+ <span class="mf">5.0</span>  <span class="mf">1.0</span>  <span class="mf">2.0</span>  <span class="mf">3.0</span>  <span class="mf">4.0</span>
+ <span class="mf">4.0</span>  <span class="mf">5.0</span>  <span class="mf">1.0</span>  <span class="mf">2.0</span>  <span class="mf">3.0</span>
+ <span class="mf">3.0</span>  <span class="mf">4.0</span>  <span class="mf">5.0</span>  <span class="mf">1.0</span>  <span class="mf">2.0</span>
+ <span class="mf">2.0</span>  <span class="mf">3.0</span>  <span class="mf">4.0</span>  <span class="mf">5.0</span>  <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>We can type the matrix name to get help.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>mdinfo(&quot;hilb&quot;)
+ Hilbert matrix
+≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+The Hilbert matrix is a very ill conditioned matrix. It is symmetric
+positive definite and totally positive.
+
+Input options:
+
+  •  [type,] dim: the dimension of the matrix;
+
+  •  [type,] row_dim, col_dim: the row and column dimensions.
+
+Groups: [&quot;inverse&quot;, &quot;ill-cond&quot;, &quot;symmetric&quot;, &quot;pos-def&quot;]
+
+Reference: M. D. Choi, Tricks or treats with the Hilbert matrix, Amer. Math.
+Monthly, 90 (1983), pp. 301-312.
+
+N. J. Higham, Accuracy and Stability of Numerical Algorithms, Society for
+Industrial and Applied Mathematics, Philadelphia, PA, USA, 2002; sec. 28.1
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>mdinfo(&quot;hadamard&quot;)
+  Hadamard matrix
+ ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+The Hadamard matrix is a square matrix whose entries are 1 or -1. It was
+named after Jacques Hadamard. The rows of a Hadamard matrix are orthogonal.
+
+Input options:
+
+  •  [type,] n: the dimension of the matrix, n is a power of 2.
+
+Groups: [&quot;inverse&quot;, &quot;orthogonal&quot;, &quot;eigen&quot;]
+
+Reference: S. W. Golomb and L. D. Baumert, The search for Hadamard matrices,
+Amer. Math. Monthly, 70 (1963) pp. 12-17
+</pre></div>
+</div>
+<p>From the information given, we can create a 4-by-6
+rectangular Hilbert matrix by</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">matrixdepot</span><span class="p">(</span><span class="s2">&quot;hilb&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+
+<span class="mi">4</span><span class="n">x6</span> <span class="n">Array</span><span class="p">{</span><span class="n">Float64</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+ <span class="mf">1.0</span>       <span class="mf">0.5</span>       <span class="mf">0.333333</span>  <span class="mf">0.25</span>      <span class="mf">0.2</span>       <span class="mf">0.166667</span>
+ <span class="mf">0.5</span>       <span class="mf">0.333333</span>  <span class="mf">0.25</span>      <span class="mf">0.2</span>       <span class="mf">0.166667</span>  <span class="mf">0.142857</span>
+ <span class="mf">0.333333</span>  <span class="mf">0.25</span>      <span class="mf">0.2</span>       <span class="mf">0.166667</span>  <span class="mf">0.142857</span>  <span class="mf">0.125</span>
+ <span class="mf">0.25</span>      <span class="mf">0.2</span>       <span class="mf">0.166667</span>  <span class="mf">0.142857</span>  <span class="mf">0.125</span>     <span class="mf">0.111111</span>
+</pre></div>
+</div>
+<p>We can also specify the data type</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">matrixdepot</span><span class="p">(</span><span class="s2">&quot;hilb&quot;</span><span class="p">,</span> <span class="n">Float16</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="mi">5</span><span class="n">x3</span> <span class="n">Array</span><span class="p">{</span><span class="n">Float16</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+ <span class="mf">1.0</span>      <span class="mf">0.5</span>      <span class="mf">0.33325</span>
+ <span class="mf">0.5</span>      <span class="mf">0.33325</span>  <span class="mf">0.25</span>
+ <span class="mf">0.33325</span>  <span class="mf">0.25</span>     <span class="mf">0.19995</span>
+ <span class="mf">0.25</span>     <span class="mf">0.19995</span>  <span class="mf">0.16663</span>
+ <span class="mf">0.19995</span>  <span class="mf">0.16663</span>  <span class="mf">0.14282</span>
+</pre></div>
+</div>
+<p>Matrices can be accessed by groups.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">mdlist</span><span class="p">(:</span><span class="n">symmetric</span><span class="p">)</span>
+
+<span class="mi">19</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">ASCIIString</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+ <span class="s2">&quot;hilb&quot;</span>
+ <span class="s2">&quot;cauchy&quot;</span>
+ <span class="s2">&quot;circul&quot;</span>
+ <span class="s2">&quot;dingdong&quot;</span>
+ <span class="s2">&quot;invhilb&quot;</span>
+ <span class="s2">&quot;moler&quot;</span>
+ <span class="s2">&quot;pascal&quot;</span>
+ <span class="s2">&quot;pei&quot;</span>
+ <span class="s2">&quot;clement&quot;</span>
+ <span class="s2">&quot;fiedler&quot;</span>
+ <span class="s2">&quot;minij&quot;</span>
+ <span class="s2">&quot;tridiag&quot;</span>
+ <span class="s2">&quot;lehmer&quot;</span>
+ <span class="s2">&quot;randcorr&quot;</span>
+ <span class="s2">&quot;poisson&quot;</span>
+ <span class="s2">&quot;wilkinson&quot;</span>
+ <span class="s2">&quot;randsvd&quot;</span>
+ <span class="s2">&quot;kms&quot;</span>
+ <span class="s2">&quot;wathen&quot;</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mdlist</span><span class="p">(:</span><span class="n">symmetric</span> <span class="o">&amp;</span> <span class="p">:</span><span class="n">illcond</span><span class="p">)</span>
+
+<span class="mi">7</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">ASCIIString</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+ <span class="s2">&quot;hilb&quot;</span>
+ <span class="s2">&quot;cauchy&quot;</span>
+ <span class="s2">&quot;invhilb&quot;</span>
+ <span class="s2">&quot;moler&quot;</span>
+ <span class="s2">&quot;pascal&quot;</span>
+ <span class="s2">&quot;pei&quot;</span>
+ <span class="s2">&quot;tridiag&quot;</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mdlist</span><span class="p">(:</span><span class="n">inverse</span> <span class="o">&amp;</span> <span class="p">:</span><span class="n">illcond</span> <span class="o">&amp;</span> <span class="p">:</span><span class="n">symmetric</span><span class="p">)</span>
+
+<span class="mi">7</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">ASCIIString</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+ <span class="s2">&quot;hilb&quot;</span>
+ <span class="s2">&quot;cauchy&quot;</span>
+ <span class="s2">&quot;invhilb&quot;</span>
+ <span class="s2">&quot;moler&quot;</span>
+ <span class="s2">&quot;pascal&quot;</span>
+ <span class="s2">&quot;pei&quot;</span>
+ <span class="s2">&quot;tridiag&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="user-defined-groups">
+<h2>User Defined Groups<a class="headerlink" href="#user-defined-groups" title="Permalink to this headline">¶</a></h2>
+<p>We can add new groups to MatrixDepot. While the predefined groups are a list of strings, you can
+define user groups with with contrived patterns:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">spd</span> <span class="o">=</span> <span class="n">mdlist</span><span class="p">(:</span><span class="n">symmetric</span> <span class="o">&amp;</span> <span class="p">:</span><span class="n">posdef</span><span class="p">)</span> <span class="c1"># intersection of two groups - also `|` and `~` are supported, see ?MatrixDepot</span>
+
+
+<span class="mi">10</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">ASCIIString</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+ <span class="s2">&quot;hilb&quot;</span>
+ <span class="s2">&quot;cauchy&quot;</span>
+ <span class="s2">&quot;circul&quot;</span>
+ <span class="s2">&quot;invhilb&quot;</span>
+ <span class="s2">&quot;moler&quot;</span>
+ <span class="s2">&quot;pascal&quot;</span>
+ <span class="s2">&quot;pei&quot;</span>
+ <span class="s2">&quot;minij&quot;</span>
+ <span class="s2">&quot;tridiag&quot;</span>
+ <span class="s2">&quot;lehmer&quot;</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">myprop</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;lehmer&quot;</span><span class="p">,</span> <span class="s2">&quot;cauchy&quot;</span><span class="p">,</span> <span class="s2">&quot;hilb&quot;</span><span class="p">]</span>
+
+<span class="mi">3</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">ASCIIString</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+ <span class="s2">&quot;lehmer&quot;</span>
+ <span class="s2">&quot;cauchy&quot;</span>
+ <span class="s2">&quot;hilb&quot;</span>
+</pre></div>
+</div>
+<p>Then use it in your tests like</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">matrix</span> <span class="ow">in</span> <span class="n">myprop</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">matrixdepot</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+    <span class="n">L</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">lu</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="c1">#LU factorization</span>
+    <span class="n">err</span> <span class="o">=</span> <span class="n">norm</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">p</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">L</span><span class="o">*</span><span class="n">U</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># 1-norm error</span>
+    <span class="n">println</span><span class="p">(</span><span class="s2">&quot;1-norm error for $matrix matrix is &quot;</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+<span class="n">end</span>
+
+<span class="mi">1</span><span class="o">-</span><span class="n">norm</span> <span class="n">error</span> <span class="k">for</span> <span class="n">lehmer</span> <span class="n">matrix</span> <span class="ow">is</span> <span class="mf">1.1102230246251565e-16</span>
+<span class="mi">1</span><span class="o">-</span><span class="n">norm</span> <span class="n">error</span> <span class="k">for</span> <span class="n">cauchy</span> <span class="n">matrix</span> <span class="ow">is</span> <span class="mf">5.551115123125783e-17</span>
+<span class="mi">1</span><span class="o">-</span><span class="n">norm</span> <span class="n">error</span> <span class="k">for</span> <span class="n">hilb</span> <span class="n">matrix</span> <span class="ow">is</span> <span class="mf">2.7755575615628914e-17</span>
+</pre></div>
+</div>
+<p>To add a group of matrices permanently for future use, we call
+<cite>setgroup!</cite> at the beginning. Note the <cite>:</cite> in the group name.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>setgroup!(:myfav, [&quot;lehmer&quot;, &quot;cauchy&quot;, &quot;hilb&quot;])
+
+setgroup!(:test_for_paper2, [&quot;tridiag&quot;, &quot;sampling&quot;, &quot;wing&quot;])
+</pre></div>
+</div>
+<p>You can see the changes immediately:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>mdinfo()
+  Currently loaded Matrices
+  –––––––––––––––––––––––––––
+
+builtin(#)
+––––––––––– ––––––––––– ––––––––––– –––––––––––– ––––––––––– ––––––––––––– ––––––––––––
+1 baart     10 deriv2   19 gravity  28 kms       37 parter   46 rohess     55 ursell
+2 binomial  11 dingdong 20 grcar    29 lehmer    38 pascal   47 rosser     56 vand
+3 blur      12 erdrey   21 hadamard 30 lotkin    39 pei      48 sampling   57 wathen
+4 cauchy    13 fiedler  22 hankel   31 magic     40 phillips 49 shaw       58 wilkinson
+5 chebspec  14 forsythe 23 heat     32 minij     41 poisson  50 smallworld 59 wing
+6 chow      15 foxgood  24 hilb     33 moler     42 prolate  51 spikes
+7 circul    16 frank    25 invhilb  34 neumann   43 randcorr 52 toeplitz
+8 clement   17 gilbert  26 invol    35 oscillate 44 rando    53 tridiag
+9 companion 18 golub    27 kahan    36 parallax  45 randsvd  54 triw
+
+user(#)
+–––––––
+
+Groups
+––––––– ––––– ––––– ––––––– –––––– ––––––– ––––––––– –––––––––––––––
+all     local eigen illcond posdef regprob symmetric test_for_paper2
+builtin user  graph inverse random sparse  myfav
+
+Suite Sparse of
+–––––––––––– ––––
+2772         2833
+
+MatrixMarket of
+–––––––––––– –––
+488          498
+</pre></div>
+</div>
+<p>Notice new defined groups have been included. We can use them as</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mdlist</span><span class="p">(:</span><span class="n">myfav</span><span class="p">)</span>
+<span class="mi">3</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">ASCIIString</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+ <span class="s2">&quot;lehmer&quot;</span>
+ <span class="s2">&quot;cauchy&quot;</span>
+ <span class="s2">&quot;hilb&quot;</span>
+</pre></div>
+</div>
+<p>We can remove a group using the macro <code class="docutils literal notranslate"><span class="pre">&#64;rmgroup</span></code>. As before, we
+need to reload Julia to see the changes.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@rmgroup</span> <span class="n">myfav</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">listgroups</span><span class="p">()</span>
+ <span class="mi">14</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">Symbol</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+  <span class="p">:</span><span class="nb">all</span>
+  <span class="p">:</span><span class="n">builtin</span>
+  <span class="p">:</span><span class="n">local</span>
+  <span class="p">:</span><span class="n">user</span>
+  <span class="p">:</span><span class="n">eigen</span>
+  <span class="p">:</span><span class="n">graph</span>
+  <span class="p">:</span><span class="n">illcond</span>
+  <span class="p">:</span><span class="n">inverse</span>
+  <span class="p">:</span><span class="n">posdef</span>
+  <span class="p">:</span><span class="n">random</span>
+  <span class="p">:</span><span class="n">regprob</span>
+  <span class="p">:</span><span class="n">sparse</span>
+  <span class="p">:</span><span class="n">symmetric</span>
+</pre></div>
+</div>
+</section>
+<section id="more-examples">
+<h2>More Examples<a class="headerlink" href="#more-examples" title="Permalink to this headline">¶</a></h2>
+<p>An interesting test matrix is magic square. It can be generated as</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">M</span> <span class="o">=</span> <span class="n">matrixdepot</span><span class="p">(</span><span class="s2">&quot;magic&quot;</span><span class="p">,</span> <span class="n">Int</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+
+<span class="mi">5</span><span class="n">x5</span> <span class="n">Array</span><span class="p">{</span><span class="n">Int64</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+ <span class="mi">17</span>  <span class="mi">24</span>   <span class="mi">1</span>   <span class="mi">8</span>  <span class="mi">15</span>
+ <span class="mi">23</span>   <span class="mi">5</span>   <span class="mi">7</span>  <span class="mi">14</span>  <span class="mi">16</span>
+  <span class="mi">4</span>   <span class="mi">6</span>  <span class="mi">13</span>  <span class="mi">20</span>  <span class="mi">22</span>
+ <span class="mi">10</span>  <span class="mi">12</span>  <span class="mi">19</span>  <span class="mi">21</span>   <span class="mi">3</span>
+ <span class="mi">11</span>  <span class="mi">18</span>  <span class="mi">25</span>   <span class="mi">2</span>   <span class="mi">9</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">sum</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="mi">1</span><span class="n">x5</span> <span class="n">Array</span><span class="p">{</span><span class="n">Int64</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+ <span class="mi">65</span>  <span class="mi">65</span>  <span class="mi">65</span>  <span class="mi">65</span>  <span class="mi">65</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">sum</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="mi">5</span><span class="n">x1</span> <span class="n">Array</span><span class="p">{</span><span class="n">Int64</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+ <span class="mi">65</span>
+ <span class="mi">65</span>
+ <span class="mi">65</span>
+ <span class="mi">65</span>
+ <span class="mi">65</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">sum</span><span class="p">(</span><span class="n">diag</span><span class="p">(</span><span class="n">M</span><span class="p">))</span>
+
+<span class="mi">65</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="mi">1</span><span class="p">]</span>
+<span class="nb">sum</span><span class="p">(</span><span class="n">diag</span><span class="p">(</span><span class="n">M</span><span class="p">[:,</span><span class="n">p</span><span class="p">]))</span>
+
+<span class="mi">65</span>
+</pre></div>
+</div>
+<p>Pascal Matrix can be generated as</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">P</span> <span class="o">=</span> <span class="n">matrixdepot</span><span class="p">(</span><span class="s2">&quot;pascal&quot;</span><span class="p">,</span> <span class="n">Int</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+
+<span class="mi">6</span><span class="n">x6</span> <span class="n">Array</span><span class="p">{</span><span class="n">Int64</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+ <span class="mi">1</span>  <span class="mi">1</span>   <span class="mi">1</span>   <span class="mi">1</span>    <span class="mi">1</span>    <span class="mi">1</span>
+ <span class="mi">1</span>  <span class="mi">2</span>   <span class="mi">3</span>   <span class="mi">4</span>    <span class="mi">5</span>    <span class="mi">6</span>
+ <span class="mi">1</span>  <span class="mi">3</span>   <span class="mi">6</span>  <span class="mi">10</span>   <span class="mi">15</span>   <span class="mi">21</span>
+ <span class="mi">1</span>  <span class="mi">4</span>  <span class="mi">10</span>  <span class="mi">20</span>   <span class="mi">35</span>   <span class="mi">56</span>
+ <span class="mi">1</span>  <span class="mi">5</span>  <span class="mi">15</span>  <span class="mi">35</span>   <span class="mi">70</span>  <span class="mi">126</span>
+ <span class="mi">1</span>  <span class="mi">6</span>  <span class="mi">21</span>  <span class="mi">56</span>  <span class="mi">126</span>  <span class="mi">252</span>
+</pre></div>
+</div>
+<p>Notice the Cholesky factor of the Pascal matrix has Pascal’s triangle
+rows.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cholesky</span><span class="p">(</span><span class="n">P</span><span class="p">)</span>
+
+<span class="mi">6</span><span class="n">x6</span> <span class="n">UpperTriangular</span><span class="p">{</span><span class="n">Float64</span><span class="p">,</span><span class="n">Array</span><span class="p">{</span><span class="n">Float64</span><span class="p">,</span><span class="mi">2</span><span class="p">}}:</span>
+ <span class="mf">1.0</span>  <span class="mf">1.0</span>  <span class="mf">1.0</span>  <span class="mf">1.0</span>  <span class="mf">1.0</span>   <span class="mf">1.0</span>
+ <span class="mf">0.0</span>  <span class="mf">1.0</span>  <span class="mf">2.0</span>  <span class="mf">3.0</span>  <span class="mf">4.0</span>   <span class="mf">5.0</span>
+ <span class="mf">0.0</span>  <span class="mf">0.0</span>  <span class="mf">1.0</span>  <span class="mf">3.0</span>  <span class="mf">6.0</span>  <span class="mf">10.0</span>
+ <span class="mf">0.0</span>  <span class="mf">0.0</span>  <span class="mf">0.0</span>  <span class="mf">1.0</span>  <span class="mf">4.0</span>  <span class="mf">10.0</span>
+ <span class="mf">0.0</span>  <span class="mf">0.0</span>  <span class="mf">0.0</span>  <span class="mf">0.0</span>  <span class="mf">1.0</span>   <span class="mf">5.0</span>
+ <span class="mf">0.0</span>  <span class="mf">0.0</span>  <span class="mf">0.0</span>  <span class="mf">0.0</span>  <span class="mf">0.0</span>   <span class="mf">1.0</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="user.html" class="btn btn-neutral float-left" title="Adding New Matrix Generators" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016, Weijian Zhang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

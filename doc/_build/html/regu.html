@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Problems for Regularization Methods &mdash; Matrix Depot: A Test Matrix Collection</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Groups" href="properties.html" />
+    <link rel="prev" title="Random Graphs" href="graphs.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> Matrix Depot
+          </a>
+              <div class="version">
+                1.0
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface.html">Interface to Test Collections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrices.html">Matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graphs.html">Random Graphs</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Test Problems for Regularization Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties.html">Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user.html">Adding New Matrix Generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Matrix Depot</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>Test Problems for Regularization Methods</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/regu.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="test-problems-for-regularization-methods">
+<span id="regu"></span><h1>Test Problems for Regularization Methods<a class="headerlink" href="#test-problems-for-regularization-methods" title="Permalink to this headline">¶</a></h1>
+<p>A Fredholm integral equation of the first kind (in 1-dimensional) can
+be written as</p>
+<div class="math notranslate nohighlight">
+\[\int_{0}^1 K(s,t) f(t) dt = g(s), \quad 0 \leq s \leq 1,\]</div>
+<p>where <span class="math notranslate nohighlight">\(g\)</span> and <span class="math notranslate nohighlight">\(K\)</span> (called kernel) are known functions
+and <span class="math notranslate nohighlight">\(f\)</span> is the unknown solution. This is a classical example of
+a linear ill-posed problem, i.e., an arbitrary small perturbation of
+the data can cause an arbitrarily large perturbation of the
+solution. For example, in computerized tomography, <span class="math notranslate nohighlight">\(K\)</span> is an
+X-ray source, <span class="math notranslate nohighlight">\(f\)</span> is the object being scanned, and <span class="math notranslate nohighlight">\(g\)</span> is
+the measured damping of the X-rays. The goal here is to reconstruct
+the scanned object from information about the locations of the X-ray
+sources and measurements of their damping.</p>
+<p>After discretizations (by the quadrature method or the Galerkin
+method), we obtain a linear system of equations <span class="math notranslate nohighlight">\(Ax=b\)</span>.
+All the regularization test problems are derived from
+discretizations of a Fredholm integral equation of the first kind.
+Each generated test problem has type <code class="docutils literal notranslate"><span class="pre">RegProb</span></code>, which is
+defined as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">immutable</span> <span class="n">RegProb</span><span class="p">{</span><span class="n">T</span><span class="p">}</span>
+  <span class="n">A</span><span class="p">::</span><span class="n">AbstractMatrix</span><span class="p">{</span><span class="n">T</span><span class="p">}</span>  <span class="c1"># matrix of interest</span>
+  <span class="n">b</span><span class="p">::</span><span class="n">AbstractVector</span><span class="p">{</span><span class="n">T</span><span class="p">}</span>  <span class="c1"># right-hand side</span>
+  <span class="n">x</span><span class="p">::</span><span class="n">AbstractVector</span><span class="p">{</span><span class="n">T</span><span class="p">}</span>  <span class="c1"># the solution to Ax = b</span>
+<span class="n">end</span>
+</pre></div>
+</div>
+<p>Here is an example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">mdinfo</span><span class="p">(</span><span class="s2">&quot;deriv2&quot;</span><span class="p">)</span>
+<span class="n">Computation</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Second</span> <span class="n">Derivative</span><span class="p">:</span>
+
+<span class="n">A</span> <span class="n">classical</span> <span class="n">test</span> <span class="n">problem</span> <span class="k">for</span> <span class="n">regularization</span> <span class="n">algorithms</span><span class="o">.</span>
+
+<span class="n">Input</span> <span class="n">options</span><span class="p">:</span>
+
+<span class="mf">1.</span> <span class="p">[</span><span class="nb">type</span><span class="p">,]</span> <span class="n">n</span><span class="p">,</span> <span class="p">[</span><span class="n">matrixonly</span><span class="p">]:</span> <span class="n">the</span> <span class="n">dimension</span> <span class="n">of</span> <span class="n">the</span> <span class="n">matrix</span> <span class="ow">is</span> <span class="n">n</span><span class="o">.</span>
+           <span class="n">If</span> <span class="n">matrixonly</span> <span class="o">=</span> <span class="n">false</span><span class="p">,</span> <span class="n">the</span> <span class="n">linear</span> <span class="n">system</span> <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x</span> <span class="n">will</span> <span class="n">be</span> <span class="n">generated</span><span class="o">.</span>
+           <span class="p">(</span><span class="n">matrixonly</span> <span class="o">=</span> <span class="n">true</span> <span class="n">by</span> <span class="n">default</span><span class="o">.</span><span class="p">)</span>
+
+<span class="n">Reference</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">C</span><span class="o">.</span> <span class="n">Hansen</span><span class="p">,</span> <span class="n">Regularization</span> <span class="n">tools</span><span class="p">:</span> <span class="n">A</span> <span class="n">MATLAB</span> <span class="n">package</span> <span class="k">for</span>
+           <span class="n">analysis</span> <span class="ow">and</span> <span class="n">solution</span> <span class="n">of</span> <span class="n">discrete</span> <span class="n">ill</span><span class="o">-</span><span class="n">posed</span> <span class="n">problems</span><span class="o">.</span>
+           <span class="n">Numerical</span> <span class="n">Algorithms</span><span class="p">,</span> <span class="mi">6</span><span class="p">(</span><span class="mi">1994</span><span class="p">),</span> <span class="n">pp</span><span class="mf">.1</span><span class="o">-</span><span class="mi">35</span>
+
+<span class="n">julia</span><span class="o">&gt;</span> <span class="n">A</span> <span class="o">=</span> <span class="n">matrixdepot</span><span class="p">(</span><span class="s2">&quot;deriv2&quot;</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="c1"># generate the test matrix</span>
+<span class="mi">4</span><span class="n">x4</span> <span class="n">Array</span><span class="p">{</span><span class="n">Float64</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+<span class="o">-</span><span class="mf">0.0169271</span>   <span class="o">-</span><span class="mf">0.0195313</span>  <span class="o">-</span><span class="mf">0.0117188</span>  <span class="o">-</span><span class="mf">0.00390625</span>
+<span class="o">-</span><span class="mf">0.0195313</span>   <span class="o">-</span><span class="mf">0.0481771</span>  <span class="o">-</span><span class="mf">0.0351563</span>  <span class="o">-</span><span class="mf">0.0117188</span>
+<span class="o">-</span><span class="mf">0.0117188</span>   <span class="o">-</span><span class="mf">0.0351563</span>  <span class="o">-</span><span class="mf">0.0481771</span>  <span class="o">-</span><span class="mf">0.0195313</span>
+<span class="o">-</span><span class="mf">0.00390625</span>  <span class="o">-</span><span class="mf">0.0117188</span>  <span class="o">-</span><span class="mf">0.0195313</span>  <span class="o">-</span><span class="mf">0.0169271</span>
+
+      <span class="n">julia</span><span class="o">&gt;</span> <span class="n">r</span> <span class="o">=</span> <span class="n">mdopen</span><span class="p">(</span><span class="s2">&quot;deriv2&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">false</span><span class="p">)</span> <span class="c1"># generate all data</span>
+      <span class="n">MatrixDepot</span><span class="o">.</span><span class="n">GeneratedMatrixData</span><span class="p">{:</span><span class="n">B</span><span class="p">}(</span><span class="s2">&quot;deriv2&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">MatrixDepot</span><span class="o">.</span><span class="n">deriv2</span><span class="p">)(</span><span class="mi">3</span><span class="p">,</span> <span class="n">false</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span> <span class="n">metasymbols</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="c1"># which darta are available?</span>
+<span class="p">(:</span><span class="n">A</span><span class="p">,</span> <span class="p">:</span><span class="n">b</span><span class="p">,</span> <span class="p">:</span><span class="n">x</span><span class="p">)</span>
+
+<span class="n">julia</span><span class="o">&gt;</span> <span class="n">r</span><span class="o">.</span><span class="n">A</span> <span class="c1"># matrix A</span>
+<span class="mi">3</span><span class="n">x3</span> <span class="n">Array</span><span class="p">{</span><span class="n">Float64</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+ <span class="o">-</span><span class="mf">0.0277778</span>   <span class="o">-</span><span class="mf">0.0277778</span>  <span class="o">-</span><span class="mf">0.00925926</span>
+ <span class="o">-</span><span class="mf">0.0277778</span>   <span class="o">-</span><span class="mf">0.0648148</span>  <span class="o">-</span><span class="mf">0.0277778</span>
+ <span class="o">-</span><span class="mf">0.00925926</span>  <span class="o">-</span><span class="mf">0.0277778</span>  <span class="o">-</span><span class="mf">0.0277778</span>
+
+<span class="n">julia</span><span class="o">&gt;</span> <span class="n">r</span><span class="o">.</span><span class="n">b</span> <span class="c1"># right hand side</span>
+<span class="mi">3</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">Float64</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+ <span class="o">-</span><span class="mf">0.01514653483985129</span>
+ <span class="o">-</span><span class="mf">0.03474793286789414</span>
+ <span class="o">-</span><span class="mf">0.022274315940957783</span>
+
+<span class="n">julia</span><span class="o">&gt;</span> <span class="n">r</span><span class="o">.</span><span class="n">x</span> <span class="c1"># solution</span>
+<span class="mi">3</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">Float64</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+ <span class="mf">0.09622504486493762</span>
+ <span class="mf">0.28867513459481287</span>
+ <span class="mf">0.48112522432468807</span>
+</pre></div>
+</div>
+<p>Here is a list of test problems in the collection:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#term-baart"><span class="xref std std-term">baart</span></a></p></li>
+<li><p><a class="reference internal" href="#term-blur"><span class="xref std std-term">blur</span></a></p></li>
+<li><p><a class="reference internal" href="#term-deriv2"><span class="xref std std-term">deriv2</span></a></p></li>
+<li><p><a class="reference internal" href="#term-foxgood"><span class="xref std std-term">foxgood</span></a></p></li>
+<li><p><a class="reference internal" href="#term-gravity"><span class="xref std std-term">gravity</span></a></p></li>
+<li><p><a class="reference internal" href="#term-heat"><span class="xref std std-term">heat</span></a></p></li>
+<li><p><a class="reference internal" href="#term-parallax"><span class="xref std std-term">parallax</span></a></p></li>
+<li><p><a class="reference internal" href="#term-phillips"><span class="xref std std-term">phillips</span></a></p></li>
+<li><p><a class="reference internal" href="#term-shaw"><span class="xref std std-term">shaw</span></a></p></li>
+<li><p><a class="reference internal" href="#term-spikes"><span class="xref std std-term">spikes</span></a></p></li>
+<li><p><a class="reference internal" href="#term-ursell"><span class="xref std std-term">ursell</span></a></p></li>
+<li><p><a class="reference internal" href="#term-wing"><span class="xref std std-term">wing</span></a></p></li>
+</ul>
+<dl class="glossary">
+<dt id="term-baart">baart<a class="headerlink" href="#term-baart" title="Permalink to this term">¶</a></dt><dd><p>Discretization of an artificial Fredholm integral equation of
+the first kind <a class="reference internal" href="#baart82" id="id3"><span>[baart82]</span></a>. The kernel <span class="math notranslate nohighlight">\(K\)</span> is given by</p>
+<div class="math notranslate nohighlight">
+\[K(s,t) = \exp(s \cos (t)).\]</div>
+<p>The right-hand side <span class="math notranslate nohighlight">\(g\)</span> and the solution <span class="math notranslate nohighlight">\(f\)</span> are given by</p>
+<div class="math notranslate nohighlight">
+\[g(s)=2\frac{\sin (s)}{s}, \quad f(t) = \sin(t).\]</div>
+<div role="list" class="citation-list">
+<div class="citation" id="baart82" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">baart82</a><span class="fn-bracket">]</span></span>
+<p>M.L. Baart, The use of auto-correlation for pseudo-rank
+determination in noisy ill-conditioned linear least-squares
+problems, IMA, J. Numer. Anal. 2 (1982), 241-247.</p>
+</div>
+</div>
+</dd>
+<dt id="term-blur">blur<a class="headerlink" href="#term-blur" title="Permalink to this term">¶</a></dt><dd><p>Image deblurring test problem. It arises in connection with the
+degradation of digital images by atmospheric turbulence blur,
+modelled by a Gaussian point-spread function</p>
+<div class="math notranslate nohighlight">
+\[h(x,y) = \frac{1}{2\pi\sigma^2}\exp(-\frac{x^2+y^2}{2\sigma^2}).\]</div>
+<p>The matrix <cite>A</cite> is a symmetric <span class="math notranslate nohighlight">\(n^2\times n^2\)</span> doubly block
+Toeplitz matrix, stored in sparse format.</p>
+</dd>
+<dt id="term-deriv2">deriv2<a class="headerlink" href="#term-deriv2" title="Permalink to this term">¶</a></dt><dd><p>Computation of the second derivative. The kernel <span class="math notranslate nohighlight">\(K\)</span>
+is Green’s function for the second derivative</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}K(s,t) = \begin{cases}
+         s(t - 1), \quad s &lt; t, \\
+         t(s - 1), \quad s \geq t, \\
+         \end{cases}\end{split}\]</div>
+<p>and both integration intervals are <span class="math notranslate nohighlight">\([0,1]\)</span>. The function
+<span class="math notranslate nohighlight">\(g\)</span> and <span class="math notranslate nohighlight">\(f\)</span> are given by</p>
+<div class="math notranslate nohighlight">
+\[g(s) = (s^3 - s)/6, \quad f(t) = t.\]</div>
+<p>The symmetric matrix <span class="math notranslate nohighlight">\(A\)</span> and vectors <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(b\)</span>
+are computed from <span class="math notranslate nohighlight">\(K,f\)</span> and <span class="math notranslate nohighlight">\(g\)</span> using the Galerkin method.</p>
+</dd>
+<dt id="term-foxgood">foxgood<a class="headerlink" href="#term-foxgood" title="Permalink to this term">¶</a></dt><dd><p>A severely ill-posed problem suggested by Fox &amp; Goodwin. This
+is a model problem which does not satisfy the discrete Picard
+condition for the small singular values <a class="reference internal" href="#baker77" id="id5"><span>[baker77]</span></a>.</p>
+<div role="list" class="citation-list">
+<div class="citation" id="baker77" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">baker77</a><span class="fn-bracket">]</span></span>
+<p>C.T.H Baker, The Numerical Treatment of Integral
+Equations, Clarendon Press, Oxford, 1977, p. 665.</p>
+</div>
+</div>
+</dd>
+<dt id="term-gravity">gravity<a class="headerlink" href="#term-gravity" title="Permalink to this term">¶</a></dt><dd><p>One-dimensional gravity surveying model
+problem. Discretization of a 1-D model problem in gravity
+surveying, in which a mass distribution f(t) is located at depth
+d, while the vertical component of the gravity field g(s) is
+measured at the surface. The resulting problem is a first-kind
+Fredholm integral equation with kernel</p>
+<div class="math notranslate nohighlight">
+\[K(s,t) = d(d^2 + (s-t)^2)^{-3/2}.\]</div>
+</dd>
+<dt id="term-heat">heat<a class="headerlink" href="#term-heat" title="Permalink to this term">¶</a></dt><dd><p>Inverse heat equation <a class="reference internal" href="#carasso82" id="id2"><span>[carasso82]</span></a>. It is a Volterra integral equation of
+the first kind with integration interval <span class="math notranslate nohighlight">\([0,1]\)</span>. The
+kernel <span class="math notranslate nohighlight">\(K\)</span> is given by</p>
+<div class="math notranslate nohighlight">
+\[K(s,t) = k(s-t),\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[k(t) = \frac{t^{-3/2}}{2\kappa \sqrt{\pi}}\exp\big(-\frac{1}{4\kappa^2t}\big).\]</div>
+<p><span class="math notranslate nohighlight">\(\kappa\)</span> controls the ill-conditioning of the matrix <span class="math notranslate nohighlight">\(A\)</span>.
+<span class="math notranslate nohighlight">\(\kappa = 1\)</span> (default) gives an ill-conditioned matrix and
+<span class="math notranslate nohighlight">\(\kappa = 5\)</span> gives a well-conditioned matrix.</p>
+<div role="list" class="citation-list">
+<div class="citation" id="carasso82" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">carasso82</a><span class="fn-bracket">]</span></span>
+<p>A.S. Carasso, Determining surface temperatures
+from interior observations,
+SIAM J. Appl. Math. 42 (1982), 558-574.</p>
+</div>
+</div>
+</dd>
+<dt id="term-parallax">parallax<a class="headerlink" href="#term-parallax" title="Permalink to this term">¶</a></dt><dd><p>Stellar parallax problem with 26 fixed, real observations.
+The underlying problem is a Fredholm integral equation of the
+first kind with kernel</p>
+<div class="math notranslate nohighlight">
+\[K(s,t) = \frac{1}{\sigma \sqrt{2\pi}}\exp\Big(-\frac{1}{2}\big(\frac{s-t}{\sigma}\big)^2\Big),\]</div>
+<p>with <span class="math notranslate nohighlight">\(\sigma = 0.014234\)</span> and it is discretized by means of
+a Galerkin method with n orthonormal basis functions. The
+right-hand side b consists of a measured distribution function of
+stellar parallaxes, and its length is fixed at 26; i.e., the
+matrix <span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(26\times n\)</span>. The exact solution, which
+represents the true distribution of stellar parallaxes, is
+unknown.</p>
+</dd>
+<dt id="term-phillips">phillips<a class="headerlink" href="#term-phillips" title="Permalink to this term">¶</a></dt><dd><p>Phillips’s “famous” problem. Discretization of the “famous” Fredholm
+integral equation of the first kind devised by D.L. Phillips <a class="reference internal" href="#phillips62" id="id4"><span>[phillips62]</span></a>.
+The kernel <span class="math notranslate nohighlight">\(K\)</span> and solution <span class="math notranslate nohighlight">\(f\)</span> are given by</p>
+<div class="math notranslate nohighlight">
+\[K(s,t) = \theta(s-t), \quad f(t) = \theta(t),\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\theta(x) = \begin{cases}
+             1+\cos(\frac{\pi x}{3}), &amp; |x| &lt; 3, \\
+             0,            &amp; |x| \geq 3. \\
+            \end{cases}\end{split}\]</div>
+<p>The right-hand side <span class="math notranslate nohighlight">\(g\)</span> is given by</p>
+<div class="math notranslate nohighlight">
+\[g(s) = (6 - |s|)\Big( 1 + \frac{1}{2}\cos\big(\frac{\pi s}{3}\big)\Big) + \frac{9}{2 \pi}\sin\Big(\frac{\pi |s|}{3}\Big).\]</div>
+<p>Both integration intervals are <span class="math notranslate nohighlight">\([-6,6]\)</span>.</p>
+<div role="list" class="citation-list">
+<div class="citation" id="phillips62" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">phillips62</a><span class="fn-bracket">]</span></span>
+<p>D.L. Phillips, A technique for the numerical solution
+of certain integral equations of the first kind, J. ACM
+9 (1962), 84-97.</p>
+</div>
+</div>
+</dd>
+<dt id="term-shaw">shaw<a class="headerlink" href="#term-shaw" title="Permalink to this term">¶</a></dt><dd><p>One-dimensional image restoration model. This test problem
+uses a first-kind Fredholm integral equation to model a one-dimensional
+image restoration situation. The kernel <span class="math notranslate nohighlight">\(K\)</span> is given by</p>
+<div class="math notranslate nohighlight">
+\[K(s,t) = (\cos(s)+\cos(t))^2\big(\frac{\sin(u)}{u}\big)^2,\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[u = \pi(\sin(s) + \sin(t)).\]</div>
+<p>Both integration intervals are <span class="math notranslate nohighlight">\([-\pi/2, \pi/2]\)</span>. The solution
+<span class="math notranslate nohighlight">\(f\)</span> is given by</p>
+<div class="math notranslate nohighlight">
+\[f(t) = a_1 \exp(-c_1(t-t_1)^2) + a_2 \exp(-c_2(t-t_2)^2).\]</div>
+<p><span class="math notranslate nohighlight">\(K\)</span> and <span class="math notranslate nohighlight">\(f\)</span> are discretized by simple quadrature to
+produce the matrix <span class="math notranslate nohighlight">\(A\)</span> and the solution vector <span class="math notranslate nohighlight">\(x\)</span>.
+The right-hand <span class="math notranslate nohighlight">\(b\)</span> is computed by <span class="math notranslate nohighlight">\(b=Ax\)</span>.</p>
+</dd>
+<dt id="term-spikes">spikes<a class="headerlink" href="#term-spikes" title="Permalink to this term">¶</a></dt><dd><p>Artificially generated discrete ill-posed problem.</p>
+</dd>
+<dt id="term-ursell">ursell<a class="headerlink" href="#term-ursell" title="Permalink to this term">¶</a></dt><dd><p>Discretization of a Fredholm integral equation of the first kind
+with kernel <cite>K</cite> and right-hand side <cite>g</cite> given by</p>
+<div class="math notranslate nohighlight">
+\[K(s,t) = \frac{1}{s+t+1}, \quad g(s) = 1,\]</div>
+<p>where both integration intervals are <span class="math notranslate nohighlight">\([0,1]\)</span> <a class="reference internal" href="#ursell" id="id1"><span>[ursell]</span></a>.</p>
+<div role="list" class="citation-list">
+<div class="citation" id="ursell" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">ursell</a><span class="fn-bracket">]</span></span>
+<p>F. Ursell, Introduction to the theory of linear
+integral equations, Chapter 1 in L. M. Delves and
+J. Walsh, Numerical Solution of Integral Equations,
+Clarendon Press, Oxford, 1974.</p>
+</div>
+</div>
+</dd>
+<dt id="term-wing">wing<a class="headerlink" href="#term-wing" title="Permalink to this term">¶</a></dt><dd><p>A problem with a discontinuous solution. The kernel <span class="math notranslate nohighlight">\(K\)</span> is
+given by</p>
+<div class="math notranslate nohighlight">
+\[K(s,t) = t \exp(-st^2),\]</div>
+<p>with both integration intervals are <span class="math notranslate nohighlight">\([0,1]\)</span>.  The functions
+<span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(g\)</span> are given as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}f(t) = \begin{cases}
+        1, \quad t_1 &lt; t &lt; t_2, \\
+        0, \quad \mbox{otherwise},\\
+       \end{cases}
+\quad
+g(s) = \frac{\exp(-st_1^2) - \exp(-st_2^2)}{2s}.\end{split}\]</div>
+<p>Here <span class="math notranslate nohighlight">\(0 &lt; t_1 &lt; t_2 &lt; 1\)</span>. The matrix <span class="math notranslate nohighlight">\(A\)</span> and two
+vectors <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are obtained by Galerkin discretization
+with orthonormal basis functions defined on a uniform mesh.</p>
+</dd>
+</dl>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="graphs.html" class="btn btn-neutral float-left" title="Random Graphs" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="properties.html" class="btn btn-neutral float-right" title="Groups" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016, Weijian Zhang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

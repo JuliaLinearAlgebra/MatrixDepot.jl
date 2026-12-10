@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usage &mdash; Matrix Depot: A Test Matrix Collection</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Basics" href="database.html" />
+    <link rel="prev" title="Matrix Depot" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> Matrix Depot
+          </a>
+              <div class="version">
+                1.0
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="database.html">Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface.html">Interface to Test Collections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrices.html">Matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graphs.html">Random Graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="regu.html">Test Problems for Regularization Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties.html">Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user.html">Adding New Matrix Generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Matrix Depot</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>Usage</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/usage.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="usage">
+<h1>Usage<a class="headerlink" href="#usage" title="Permalink to this headline">¶</a></h1>
+<p>Every matrix in the collection is represented by a string
+<code class="docutils literal notranslate"><span class="pre">&quot;matrix_name&quot;</span></code>, for example, the Cauchy matrix is represented by
+<code class="docutils literal notranslate"><span class="pre">&quot;cauchy&quot;</span></code> and the Hilbert matrix is represented by <code class="docutils literal notranslate"><span class="pre">&quot;hilb&quot;</span></code>.</p>
+<p>The matrix groups are noted as symbols.
+For example, the class of the symmetric
+matrices is symbolized by <code class="docutils literal notranslate"><span class="pre">:symmetric</span></code>.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="mdinfo0">
+<span class="sig-name descname"><span class="pre">mdinfo0</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#mdinfo0" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a list of all the matrices in the collection:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; mdinfo()
+Currently loaded Matrices
+–––––––––––––––––––––––––––
+
+builtin(#)
+––––––––––– ––––––––––– ––––––––––– –––––––––––– ––––––––––– ––––––––––––– ––––––––––––
+1 baart     10 deriv2   19 gravity  28 kms       37 parter   46 rohess     55 ursell
+2 binomial  11 dingdong 20 grcar    29 lehmer    38 pascal   47 rosser     56 vand
+3 blur      12 erdrey   21 hadamard 30 lotkin    39 pei      48 sampling   57 wathen
+4 cauchy    13 fiedler  22 hankel   31 magic     40 phillips 49 shaw       58 wilkinson
+5 chebspec  14 forsythe 23 heat     32 minij     41 poisson  50 smallworld 59 wing
+6 chow      15 foxgood  24 hilb     33 moler     42 prolate  51 spikes
+7 circul    16 frank    25 invhilb  34 neumann   43 randcorr 52 toeplitz
+8 clement   17 gilbert  26 invol    35 oscillate 44 rando    53 tridiag
+9 companion 18 golub    27 kahan    36 parallax  45 randsvd  54 triw
+
+user(#)
+–––––––
+
+Groups
+––––––– ––––– ––––– ––––––– –––––– ––––––– –––––––––
+all     local eigen illcond posdef regprob symmetric
+builtin user  graph inverse random sparse
+
+Suite Sparse of
+–––––––––––– ––––
+2777         2893
+
+MatrixMarket of
+–––––––––––– –––
+488          498
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="matrixdepot">
+<span class="sig-name descname"><span class="pre">matrixdepot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">matrix_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#matrixdepot" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a matrix specified by the query string <code class="docutils literal notranslate"><span class="pre">matrix_name</span></code>.
+The string must be a matrix name or a query pattern which matches exactly one matrix.
+<code class="docutils literal notranslate"><span class="pre">p1,</span> <span class="pre">p2,</span> <span class="pre">...</span></code> are input parameters depending on <code class="docutils literal notranslate"><span class="pre">matrix_name</span></code>.
+For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">matrixdepot</span><span class="p">(</span><span class="s2">&quot;hilb&quot;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="mi">5</span><span class="n">x4</span> <span class="n">Array</span><span class="p">{</span><span class="n">Float64</span><span class="p">,</span><span class="mi">2</span><span class="p">}:</span>
+<span class="mf">1.0</span>       <span class="mf">0.5</span>       <span class="mf">0.333333</span>  <span class="mf">0.25</span>
+<span class="mf">0.5</span>       <span class="mf">0.333333</span>  <span class="mf">0.25</span>      <span class="mf">0.2</span>
+<span class="mf">0.333333</span>  <span class="mf">0.25</span>      <span class="mf">0.2</span>       <span class="mf">0.166667</span>
+<span class="mf">0.25</span>      <span class="mf">0.2</span>       <span class="mf">0.166667</span>  <span class="mf">0.142857</span>
+<span class="mf">0.2</span>       <span class="mf">0.166667</span>  <span class="mf">0.142857</span>  <span class="mf">0.125</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mdinfo1">
+<span class="sig-name descname"><span class="pre">mdinfo1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">matrix_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mdinfo1" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the documentation of <code class="docutils literal notranslate"><span class="pre">matrix_name</span></code>, including input options,
+groups and reference. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; mdinfo(&quot;moler&quot;)
+   Moler Matrix
+  ≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+The Moler matrix is a symmetric positive definite matrix. It has one small
+eigenvalue.
+
+Input options:
+
+  •  [type,] dim, alpha: dim is the dimension of the matrix, alpha is a
+    scalar;
+
+  •  [type,] dim: alpha = -1.
+
+Groups: [&quot;inverse&quot;, &quot;ill-cond&quot;, &quot;symmetric&quot;, &quot;pos-def&quot;]
+
+References:
+
+J.C. Nash, Compact Numerical Methods for Computers: Linear Algebra and
+Function Minimisation, second edition, Adam Hilger, Bristol, 1990
+(Appendix 1).
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mdlist">
+<span class="sig-name descname"><span class="pre">mdlist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#mdlist" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a list of matrices which belong to group <code class="docutils literal notranslate"><span class="pre">group_name</span></code> (symbol) as an array.
+For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">mdlist</span><span class="p">(:</span><span class="n">posdef</span><span class="p">)</span>
+<span class="mi">11</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">ASCIIString</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+<span class="s2">&quot;hilb&quot;</span>
+<span class="s2">&quot;cauchy&quot;</span>
+<span class="s2">&quot;circul&quot;</span>
+<span class="s2">&quot;invhilb&quot;</span>
+<span class="s2">&quot;moler&quot;</span>
+<span class="s2">&quot;pascal&quot;</span>
+<span class="s2">&quot;pei&quot;</span>
+<span class="s2">&quot;minij&quot;</span>
+<span class="s2">&quot;tridiag&quot;</span>
+<span class="s2">&quot;lehmer&quot;</span>
+<span class="s2">&quot;poisson&quot;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="listnames">
+<span class="sig-name descname"><span class="pre">listnames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group1</span> <span class="pre">&amp;</span> <span class="pre">group2</span> <span class="pre">&amp;</span> <span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#listnames" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a iformatted list of matrices which belong to <code class="docutils literal notranslate"><span class="pre">group1</span></code> and <code class="docutils literal notranslate"><span class="pre">group2</span></code>, etc.
+For example:</p>
+<p>julia&gt; listnames(:symmetric &amp; :inverse &amp; :illcond &amp; :posdef)
+list(8)
+––––––– –––– ––––––– ––– ––––– –––––– ––– –––––––
+cauchy  hilb invhilb kms moler pascal pei tridiag</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-name descname"><span class="pre">mdlist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">{builtin\user\sp\mm}(num)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id0" title="Permalink to this definition">¶</a></dt>
+<dd><p>Access matrix by number. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">mdlist</span><span class="p">(</span><span class="n">builtin</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="s2">&quot;chebspec&quot;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id1">
+<span class="sig-name descname"><span class="pre">mdlist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">builtin(num1:num2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">...)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id1" title="Permalink to this definition">¶</a></dt>
+<dd><p>Access matrix by range and combinations. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">julia</span><span class="o">&gt;</span> <span class="n">mdlist</span><span class="p">(</span><span class="n">builtin</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">:</span><span class="mi">15</span><span class="p">))</span>
+<span class="mi">11</span><span class="o">-</span><span class="n">element</span> <span class="n">Array</span><span class="p">{</span><span class="n">String</span><span class="p">,</span><span class="mi">1</span><span class="p">}:</span>
+ <span class="s2">&quot;baart&quot;</span>
+ <span class="s2">&quot;binomial&quot;</span>
+ <span class="s2">&quot;blur&quot;</span>
+ <span class="s2">&quot;cauchy&quot;</span>
+ <span class="s2">&quot;chow&quot;</span>
+ <span class="s2">&quot;deriv2&quot;</span>
+ <span class="s2">&quot;dingdong&quot;</span>
+ <span class="s2">&quot;erdrey&quot;</span>
+ <span class="s2">&quot;fiedler&quot;</span>
+ <span class="s2">&quot;forsythe&quot;</span>
+ <span class="s2">&quot;foxgood&quot;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p>We can define our own groups using the function <code class="docutils literal notranslate"><span class="pre">setgroup!</span></code> and
+remove a defined group with <code class="docutils literal notranslate"><span class="pre">deletegroup!</span></code>.</p>
+<p>User definied groups may use arbitrary patterns to declare subsets of all available matrices,
+and are not restricted to simple lists of alternative names.</p>
+<p>See also:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>help?&gt; MatrixDepot
+search: MatrixDepot matrixdepot
+
+  julia MatrixDepot
+
+  Give access to a wealth of sample and test matrices and accompanying data. A set of matrices is generated locally (with arguments controlling the special case). Another set is loaded from one of
+  the publicly accessible matrix collections SuiteSparse Matrix Collection (formerly University of Florida Matrix Collection) and the Matrix Market Collection.
+
+  Access is like
+
+  using MatrixDepot
+
+  A = matrixdepot(&quot;hilb&quot;, 10) # locally generated hilbert matrix dimensions (10,10)
+
+  A = matrixdepot(&quot;HB/1138_bus&quot;)     # named matrix of the SuiteSparse Collection
+  A = matrixdepot(sp(1))             # same matrix using numerical id
+  A = matrixdepot(&quot;Harwell*/*/1138_bus&quot;) # matrix from the Matrix Market Collection
+
+  md = mdopen(&quot;*/bfly&quot;)   # named matrix with some extra data
+  A = md.A
+  co = md.coord
+  tx = md(&quot;Gname_10.txt&quot;)
+
+  md = mdopen(&quot;gravity&quot;, 10, false) # localy generated example with rhs and solution
+  A = md.A
+  b = md.b
+  x = md.x
+
+  commands:
+
+  mdinfo, listdir, listgroups, matrixdepot, mdopen, listdata, mdlist,
+  metasymbols, setgroup!, deletegroup!.
+
+  selector patterns:
+
+  strings, string-patterns (using &quot;*&quot;, &quot;?&quot;, &quot;[]&quot;, &quot;/&quot;, &quot;**&quot;), regular expressions: for names
+  builtin(42), user(3,5), sp(10:11,6,2833), mm(1), mm(:): to access by integer id or all
+  sp(pattern), mm(pattern) to access corresponding (alternative) matrix for other collection
+
+  predicate patterns:
+
+  isboolean, isinteger, isreal, iscomplex
+  isgeneral, issymmetric, ishermitian, isskew
+  isbuiltin, isuser, islocal, isremote, isloaded, isunloaded
+  issvdok
+  keyword(string expression), logical, hasdata(symbol), @pred(expression)
+</pre></div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Matrix Depot" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="database.html" class="btn btn-neutral float-right" title="Basics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016, Weijian Zhang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

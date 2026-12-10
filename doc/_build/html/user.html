@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adding New Matrix Generators &mdash; Matrix Depot: A Test Matrix Collection</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Examples" href="examples.html" />
+    <link rel="prev" title="Groups" href="properties.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="index.html" class="icon icon-home"> Matrix Depot
+          </a>
+              <div class="version">
+                1.0
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interface.html">Interface to Test Collections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrices.html">Matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graphs.html">Random Graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="regu.html">Test Problems for Regularization Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties.html">Groups</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Adding New Matrix Generators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#declaring-generators">Declaring Generators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Matrix Depot</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>Adding New Matrix Generators</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/user.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="adding-new-matrix-generators">
+<span id="user"></span><h1>Adding New Matrix Generators<a class="headerlink" href="#adding-new-matrix-generators" title="Permalink to this headline">¶</a></h1>
+<p>Matrix Depot provides a diverse collection of
+test matrices, including parametrized matrices
+and real-life matrices. But occasionally, you
+may want to define your own matrix generators and
+be able to use them from Matrix Depot.</p>
+<section id="declaring-generators">
+<h2>Declaring Generators<a class="headerlink" href="#declaring-generators" title="Permalink to this headline">¶</a></h2>
+<p>Users may use the <code class="docutils literal notranslate"><span class="pre">include_generator</span></code> function to declare new
+generators. Note that <code class="docutils literal notranslate"><span class="pre">include_generator</span></code> must be called at runtime, so
+users creating packages which define custom matrix test suites should place
+their calls to <code class="docutils literal notranslate"><span class="pre">include_generator</span></code> in the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> function of their
+module to avoid
+<a class="reference external" href="https://docs.julialang.org/en/v1/manual/modules/#Module-initialization-and-precompilation">precompilation issues</a>.
+A complete working example of how to create a Julia package with custom matrices is provided as a
+<a href="#id1"><span class="problematic" id="id2">`template https://github.com/KlausC/MatrixDepotTemplate.jl`_</span></a>.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="include_generator">
+<span class="sig-name descname"><span class="pre">include_generator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Stuff_To_Be_Included</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Stuff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#include_generator" title="Permalink to this definition">¶</a></dt>
+<dd><p>Includes a piece of information of the function <code class="docutils literal notranslate"><span class="pre">f</span></code> to Matrix Depot,
+where <code class="docutils literal notranslate"><span class="pre">Stuff_To_Be_Included</span></code> is one of the following:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">FunctionName</span></code>: the function name of <code class="docutils literal notranslate"><span class="pre">f</span></code>. In this case,
+<code class="docutils literal notranslate"><span class="pre">Stuff</span></code> is a string representing <code class="docutils literal notranslate"><span class="pre">f</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Group</span></code>: the group where <code class="docutils literal notranslate"><span class="pre">f</span></code> belongs. In this case,
+<code class="docutils literal notranslate"><span class="pre">Stuff</span></code> is the group name.</p></li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Permalink to this headline">¶</a></h2>
+<p>To get a feel of how it works, let’s see an example. Suppose we have defined two
+matrix generators <code class="docutils literal notranslate"><span class="pre">randsym</span></code> and <code class="docutils literal notranslate"><span class="pre">randorth</span></code> in our own module outside of MatrixDepot:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">random symmetric matrix</span>
+<span class="sd">=======================</span>
+
+<span class="sd">*Input options:*</span>
+
+<span class="sd">+ n: the dimension of the matrix</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="n">function</span> <span class="n">randsym</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">1</span><span class="p">:</span><span class="n">n</span>
+      <span class="k">for</span> <span class="n">i</span> <span class="o">=</span> <span class="n">j</span><span class="p">:</span><span class="n">n</span>
+        <span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">randn</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">j</span><span class="p">;</span> <span class="n">A</span><span class="p">[</span><span class="n">j</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="n">end</span>
+      <span class="n">end</span>
+    <span class="n">end</span>
+    <span class="k">return</span> <span class="n">A</span>
+<span class="n">end</span>
+
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">random Orthogonal matrix</span>
+<span class="sd">========================</span>
+
+<span class="sd">*Input options:*</span>
+
+<span class="sd">+ n: the dimension of the matrix</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="n">randorth</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">(</span><span class="n">qr</span><span class="p">(</span><span class="n">randn</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">n</span><span class="p">))</span><span class="o">.</span><span class="n">Q</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>We can then write:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MatrixDepot</span><span class="o">.</span><span class="n">include_generator</span><span class="p">(</span><span class="n">MatrixDepot</span><span class="o">.</span><span class="n">FunctionName</span><span class="p">,</span> <span class="s2">&quot;randsym&quot;</span><span class="p">,</span> <span class="n">randsym</span><span class="p">)</span>
+<span class="n">MatrixDepot</span><span class="o">.</span><span class="n">include_generator</span><span class="p">(</span><span class="n">MatrixDepot</span><span class="o">.</span><span class="n">FunctionName</span><span class="p">,</span> <span class="s2">&quot;randorth&quot;</span><span class="p">,</span> <span class="n">randorth</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>and when we are done including generators, we need to update the database:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MatrixDepot</span><span class="o">.</span><span class="n">publish_user_generators</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>This is it. We can now use them from Matrix Depot:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; mdinfo()
+  Currently loaded Matrices
+  –––––––––––––––––––––––––––
+
+builtin(#)
+––––––––––– ––––––––––– ––––––––––– –––––––––––– ––––––––––– ––––––––––––– ––––––––––––
+1 baart     10 deriv2   19 gravity  28 kms       37 parter   46 rohess     55 ursell
+2 binomial  11 dingdong 20 grcar    29 lehmer    38 pascal   47 rosser     56 vand
+3 blur      12 erdrey   21 hadamard 30 lotkin    39 pei      48 sampling   57 wathen
+4 cauchy    13 fiedler  22 hankel   31 magic     40 phillips 49 shaw       58 wilkinson
+5 chebspec  14 forsythe 23 heat     32 minij     41 poisson  50 smallworld 59 wing
+6 chow      15 foxgood  24 hilb     33 moler     42 prolate  51 spikes
+7 circul    16 frank    25 invhilb  34 neumann   43 randcorr 52 toeplitz
+8 clement   17 gilbert  26 invol    35 oscillate 44 rando    53 tridiag
+9 companion 18 golub    27 kahan    36 parallax  45 randsvd  54 triw
+
+user(#)
+–––––––––– –––––––––
+1 randorth 2 randsym
+
+Groups
+––––––– ––––– ––––– ––––––– –––––– ––––––– –––––––––––––––
+all     local eigen illcond posdef regprob symmetric
+builtin user  graph inverse random sparse  test_for_paper2
+
+Suite Sparse of
+–––––––––––– ––––
+2773         2833
+
+MatrixMarket of
+–––––––––––– –––
+488          498
+
+
+julia&gt; mdinfo(&quot;randsym&quot;)
+    random symmetric matrix
+    ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+    Input options:
+
+    •  n: the dimension of the matrix
+
+julia&gt; matrixdepot(&quot;randsym&quot;, 5)
+5x5 Array{Float64,2}:
+1.57579    0.474591  0.0261732  -0.536217  -0.0900839
+0.474591   0.388406  0.77178     0.239696   0.302637
+0.0261732  0.77178   1.7336      1.72549    0.127008
+-0.536217   0.239696  1.72549     0.304016   1.5854
+-0.0900839  0.302637  0.127008    1.5854    -0.656608
+
+julia&gt; A = matrixdepot(&quot;randorth&quot;, 5)
+5x5 Array{Float64,2}:
+-0.359134   0.401435   0.491005  -0.310518   0.610218
+-0.524132  -0.474053  -0.53949   -0.390514   0.238764
+0.627656   0.223519  -0.483424  -0.104706   0.558054
+-0.171077   0.686038  -0.356957  -0.394757  -0.465654
+0.416039  -0.305802   0.326723  -0.764383  -0.205834
+
+julia&gt; A&#39;*A
+5x5 Array{Float64,2}:
+1.0           8.32667e-17   1.11022e-16   5.55112e-17  -6.93889e-17
+8.32667e-17   1.0          -1.80411e-16  -2.77556e-17  -5.55112e-17
+1.11022e-16  -1.80411e-16   1.0           1.94289e-16  -1.66533e-16
+5.55112e-17  -2.77556e-17   1.94289e-16   1.0           1.38778e-16
+-6.93889e-17  -5.55112e-17  -1.66533e-16   1.38778e-16   1.0
+</pre></div>
+</div>
+<p>We can also add group information with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MatrixDepot</span><span class="o">.</span><span class="n">include_generator</span><span class="p">(</span><span class="n">MatrixDepot</span><span class="o">.</span><span class="n">Group</span><span class="p">,</span> <span class="p">:</span><span class="n">random</span><span class="p">,</span> <span class="n">randsym</span><span class="p">)</span>
+<span class="n">MatrixDepot</span><span class="o">.</span><span class="n">include_generator</span><span class="p">(</span><span class="n">MatrixDepot</span><span class="o">.</span><span class="n">Group</span><span class="p">,</span> <span class="p">:</span><span class="n">symmetric</span><span class="p">,</span> <span class="n">randsym</span><span class="p">)</span>
+<span class="n">MatrixDepot</span><span class="o">.</span><span class="n">include_generator</span><span class="p">(</span><span class="n">MatrixDepot</span><span class="o">.</span><span class="n">Group</span><span class="p">,</span> <span class="p">:</span><span class="n">random</span><span class="p">,</span> <span class="n">randorth</span><span class="p">)</span>
+<span class="n">MatrixDepot</span><span class="o">.</span><span class="n">publish_user_generators</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; mdlist(:symmetric)
+22-element Array{String,1}:
+&quot;cauchy&quot;
+&quot;circul&quot;
+&quot;clement&quot;
+&quot;dingdong&quot;
+&quot;fiedler&quot;
+&quot;hankel&quot;
+&quot;hilb&quot;
+&quot;invhilb&quot;
+&quot;kms&quot;
+&quot;lehmer&quot;
+&quot;minij&quot;
+&quot;moler&quot;
+&quot;oscillate&quot;
+&quot;pascal&quot;
+&quot;pei&quot;
+&quot;poisson&quot;
+&quot;prolate&quot;
+&quot;randcorr&quot;
+&quot;randsym&quot;
+&quot;tridiag&quot;
+&quot;wathen&quot;
+&quot;wilkinson&quot;
+
+julia&gt; listnames(:random)
+list(13)
+–––––––– ––––––––– –––––––– –––––––– ––––––– –––––––––– ––––––
+erdrey   golub     randcorr randorth randsym rosser     wathen
+gilbert  oscillate rando    randsvd  rohess  smallworld
+</pre></div>
+</div>
+<p>the function <code class="docutils literal notranslate"><span class="pre">randsym</span></code> will be part of the groups <code class="docutils literal notranslate"><span class="pre">:symmetric</span></code> and <code class="docutils literal notranslate"><span class="pre">:random</span></code>
+while <code class="docutils literal notranslate"><span class="pre">randorth</span></code> is in group <code class="docutils literal notranslate"><span class="pre">:random</span></code>.</p>
+<p>If we put our code in a package called <cite>MatrixDepotTemplate</cite> and our calls to
+<cite>include_generator</cite> and <cite>publish_user_generators</cite> inside the <cite>__init__</cite> function,
+we could use our new generators by simply importing the package.:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>julia&gt; import MatrixDepot
+julia&gt; import MatrixDepotTemplate
+julia&gt; listnames(:random)
+list(13)
+–––––––– ––––––––– –––––––– –––––––– ––––––– –––––––––– ––––––
+erdrey   golub     randcorr randorth randsym rosser     wathen
+gilbert  oscillate rando    randsvd  rohess  smallworld
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="properties.html" class="btn btn-neutral float-left" title="Groups" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="examples.html" class="btn btn-neutral float-right" title="Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016, Weijian Zhang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
