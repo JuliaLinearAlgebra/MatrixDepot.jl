@@ -19,14 +19,14 @@ MatrixDepot.update()
 @test load("Harwell-Boeing/smtape/bp___200") == 1
 
 @test mdlist(isloaded) == ["HB/1138_bus", "Harwell-Boeing/psadmit/1138_bus",
-                        "Harwell-Boeing/smtape/bp___200", "Pajek/Journals"]
+    "Harwell-Boeing/smtape/bp___200", "Pajek/Journals"]
 
 # read data
 @test matrixdepot("HB/1138_bus") !== nothing
 @test mdlist("**/1138_bus") == ["HB/1138_bus", "Harwell-Boeing/psadmit/1138_bus"]
 @test string(mdinfo("Harwell-Boeing/psadmit/662_bus")) ==
-        "# Harwell-Boeing/psadmit/662_bus\n\n" *
-        "###### MatrixMarket matrix coordinate real symmetric\n\n662 662 1568\n"
+    "# Harwell-Boeing/psadmit/662_bus\n\n" *
+    "###### MatrixMarket matrix coordinate real symmetric\n\n662 662 1568\n"
 
 @test loadinfo(MatrixDepot.mdata("HB/1138_bus")) == 0
 @test loadinfo(MatrixDepot.mdata("Bates/Chem97Zt")) == 1
@@ -81,7 +81,7 @@ A2 = mdesc.A
 
 # read a format array file
 @test MatrixDepot.mmreadheader(abspath(MatrixDepot.matrixfile(mdesc.data),
-                                       "..", string("cavity14_b.mtx"))) !== nothing
+    "..", string("cavity14_b.mtx"))) !== nothing
 
 mdesc = mdopen("blur", 10, false)
 @test mdesc.A isa AbstractMatrix
@@ -120,24 +120,26 @@ io = IOBuffer("%%matrixmarket matrix array real general\n1 1\n2.5\n")
 
 # read from temporary file
 mktemp() do path, io
+    println(io, "17 gid=99999") # to be ignored
     println(io, "%%MatrixMarket Matrix arRAy real GeneraL")
     println(io, "% author: willi")
     println(io)
     println(io, "% notes:")
     println(io, "%second Line")
-    println(io); println(io, "    ")
+    println(io)
+    println(io, "    ")
     println(io, "24 2")
     close(io)
     @test MatrixDepot.mmreadcomment(path) ==
-    "%%MatrixMarket Matrix arRAy real GeneraL\n% author: willi\n\n" *
-    "% notes:\n%second Line\n\n    \n24 2\n"
+        "%%MatrixMarket Matrix arRAy real GeneraL\n% author: willi\n\n" *
+        "% notes:\n%second Line\n\n    \n24 2\n"
     @test MatrixDepot.mmreadheader(path) ==
-    Dict{Symbol,Any}(:symmetry=>"general",:m=>24,:n=>2,:field=>"real",:format=>"array",
-                     :author=>"willi",:notes=>"second Line")
+        Dict{Symbol,Any}(:symmetry=>"general", :m=>24, :n=>2, :field=>"real", :format=>"array",
+        :author=>"willi", :notes=>"second Line")
 end
 
 mktemp() do path, io
-    println(io, "%%MatrixMarket Matrix arRAi real GeneraL")
+    println(io, "%%MatrixMarket Matrix arRAi real GeneraL") # arrai instead of array
     println(io, "1 2")
     close(io)
     @test_throws DataError MatrixDepot.mmreadheader(path)
@@ -299,3 +301,47 @@ io = IOBuffer("""
 db = MatrixDepot.MATRIX_DB
 write(MatrixDepot.dbpath(db), "garbage")
 @test_logs (:warn, r"recreating") match_mode=:any MatrixDepot.downloadindices(db)
+
+# last entry is not followed by a newline from PR #155
+@testset "mmread $text" for (text, A) in (
+    ("coordinate real general\n2 2 1\n1 1 1.5", sparse([1], [1], [1.5], 2, 2)),
+    ("coordinate integer general\n2 2 1\n1 1 7", sparse([1], [1], [7], 2, 2)),
+    ("coordinate pattern general\n2 2 1\n2 1", sparse([2], [1], [true], 2, 2)),
+    ("coordinate complex general\n2 2 1\n1 2 1 -2", sparse([1], [2], [1-2im], 2, 2)),
+    ("coordinate real general\n2 2 2\n1 1 1.5\n2 2 -2.5e1", sparse([1, 2], [1, 2], [1.5, -25], 2, 2)),
+    ("array real general\n2 1\n1.5\n2.5", reshape([1.5, 2.5], 2, 1)),
+    ("array integer general\n1 2\n3\n-4", [3 -4]),
+    ("array complex general\n1 1\n1.5 2", fill(1.5+2im, 1, 1)),
+)
+
+    io = IOBuffer(string("%%MatrixMarket matrix ", text))
+    @test MatrixDepot.mmread(io) == A
+end
+
+# file ends before the size line - used to loop forever, so run in a subprocess with time limit
+@testset "mmread halt test" begin
+    dir = mktempdir()
+
+    files = [joinpath(dir, "header.mtx"), joinpath(dir, "comments.mtx")]
+    write(files[1], "%%MatrixMarket matrix coordinate real general\n")
+    write(files[2], "%%MatrixMarket matrix array real general\n% comment\n\n%\n")
+    code = """
+    using MatrixDepot
+    for f in ARGS, g in (MatrixDepot.mmread, MatrixDepot.mmreadheader)
+        try g(f); println("no exception") catch ex; println(nameof(typeof(ex))) end
+    end
+    """
+    cmd = `$(Base.julia_cmd()) --startup-file=no --project=$(Base.active_project()) -e $code $files`
+    out = Pipe()
+    proc = run(pipeline(cmd, stdout=out), wait=false)
+    close(out.in)
+    output = @async read(out, String)
+    timedwait(() -> process_exited(proc), 30.0) == :ok || kill(proc)
+    @test success(proc)
+    @test split(fetch(output)) == repeat(["ParseError", "DataError"], length(files))
+
+    try
+        rm(dir, force=true, recursive=true)
+    finally
+    end
+end
