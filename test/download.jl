@@ -120,6 +120,9 @@ io = IOBuffer("%%matrixmarket matrix array real general\n1 1\n2.5\n")
 
 # read from temporary file
 mktemp() do path, io
+
+    # The line before %% should be ignored (appears with ChannelBuffers <v0.4.5)
+    println(io, "17 gid=123412345")
     println(io, "%%MatrixMarket Matrix arRAy real GeneraL")
     println(io, "% author: willi")
     println(io)
@@ -129,6 +132,7 @@ mktemp() do path, io
     println(io, "    ")
     println(io, "24 2")
     close(io)
+
     @test MatrixDepot.mmreadcomment(path) ==
         "%%MatrixMarket Matrix arRAy real GeneraL\n% author: willi\n\n" *
         "% notes:\n%second Line\n\n    \n24 2\n"

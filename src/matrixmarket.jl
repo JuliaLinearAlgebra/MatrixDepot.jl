@@ -39,10 +39,13 @@ function mmread(file::IO)
     end
     line = readline(file)
     while length(strip(line)) == 0 || line[1] == '%'
-        eof(file) && parserr("Matrixmarket: unexpected end of file, no size line found")
+        eof(file) && break
         line = readline(file)
     end
     if tokens[2] == MATRIX
+        if length(split(line)) < 2
+            parserr(string("Matrixmarket: missing length:", line))
+        end
         mmread_matrix(file, line, tokens[3:end]...)
     else
         parserr(string("Matrixmarket: unsupported type: ", line))
@@ -262,59 +265,70 @@ Read header information from mtx file.
 function mmreadheader(file::AbstractString)
     if isfile(file)
         open(file) do io
-            if stat(io).size == 0
-                return nothing
-            end
-            line = lowercase(readline(io))
-            while true
-                token = split(line)
-                if length(token) >= 4 &&
-                    token[1] == MATRIXM &&
-                    token[2] == MATRIX &&
-                    token[3] in [COORD, ARRAY]
-
-                    hdr = Dict{Symbol,Any}()
-                    field = :none
-                    while startswith(line, '%') || isempty(strip(line))
-                        field = push_hdr!(hdr, line, field)
-                        eof(io) && daterr("MatrixMarket file '$file' has no size line")
-                        line = readline(io)
-                    end
-                    res = try parseint(line) catch; [] end
-                    if length(res) != (token[3] == COORD ? 3 : 2)
-                        daterr("MatrixMarket file '$file' invalid sizes: '$line'")
-                    end
-                    hdr[:m] = res[1]
-                    hdr[:n] = res[2]
-                    length(res) >= 3 && (hdr[:nz] = res[3])
-                    hdr[:format] = token[3]
-                    hdr[:field] = token[4]
-                    hdr[:symmetry] = token[5]
-                    if haskey(hdr, :notes)
-                        hdr[:notes] = join(wordlist(String(take!(hdr[:notes]))), ' ')
-                    end
-                    if haskey(hdr, :date)
-                        val = hdr[:date]
-                        hdr[:date] = isempty(val) ? 0 : parse(Int, hdr[:date])
-                    end
-                    if length(hdr) >= 6 && get(hdr, :nz, 0) > 0
-                        return hdr
-                    else
-                        while !eof(io) && !startswith(line, '%')
-                            line = readline(io)
-                        end
-                        if eof(io)
-                            return hdr
-                        end
-                        line = lowercase(line)
-                    end
-                else
-                    daterr("file '$file' is not a MatrixMarket file")
-                end
-            end
+            mmreadheader(io, file)
         end
     else
         nothing
+    end
+end
+
+function mmreadheader(io::IO, file::AbstractString)
+    if stat(io).size == 0
+        return nothing
+    end
+    line = lowercase(readline(io))
+    while true
+        token = split(line)
+        ltok = length(token)
+        if ltok >= 1 && token[1] == MATRIXM
+
+            if !(ltok >= 5 && token[2] == MATRIX && token[3] in [COORD, ARRAY])
+                daterr("MatrixMarket matrix file wrong header: '$line'")
+            end
+
+            hdr = Dict{Symbol,Any}()
+            field = :none
+            while startswith(line, '%') || isempty(strip(line))
+                field = push_hdr!(hdr, line, field)
+                if eof(io)
+                    daterr("MatrixMarket file '$file' missing size record")
+                end
+                line = readline(io)
+            end
+            res = try parseint(line) catch; [] end
+            if length(res) != (token[3] == COORD ? 3 : 2)
+                daterr("MatrixMarket file '$file' invalid sizes: '$line'")
+            end
+            hdr[:m] = res[1]
+            hdr[:n] = res[2]
+            length(res) >= 3 && (hdr[:nz] = res[3])
+            hdr[:format] = token[3]
+            hdr[:field] = token[4]
+            hdr[:symmetry] = token[5]
+            if haskey(hdr, :notes)
+                hdr[:notes] = join(wordlist(String(take!(hdr[:notes]))), ' ')
+            end
+            if haskey(hdr, :date)
+                val = hdr[:date]
+                hdr[:date] = isempty(val) ? 0 : parse(Int, hdr[:date])
+            end
+            if length(hdr) >= 6 && get(hdr, :nz, 0) > 0
+                return hdr
+            else
+                while !eof(io) && !startswith(line, '%')
+                    line = readline(io)
+                end
+                if eof(io)
+                    return hdr
+                end
+                line = lowercase(line)
+            end
+        else
+            if eof(io)
+                daterr("MatrixMarket file '$file' wrong line: '$line'")
+            end
+            line = lowercase(readline(io))
+        end
     end
 end
 
@@ -425,6 +439,7 @@ function _parsenext(v::Vector{UInt8}, p1::Int)
     i == n0 && parserr("No decimal number found: '$(String(v[n0:min(end,n0+5)]))'")
     i, iaccu, daccu, eaccu, sig, df, di
 end
+
 
 function parsenext(T::Type{<:Signed}, v::Vector{UInt8}, p1::Int)
     i, iaccu, daccu, eaccu, sig, df = _parsenext(v, p1)
