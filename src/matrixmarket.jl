@@ -57,18 +57,18 @@ getbytes(io::IO) = read(io)
 
 function mmread_matrix(file::IO, line, form, field, symm)
     FMAP = Dict(REAL => (3, Float64),
-                COMPLEX => (4, ComplexF64),
-                INTEGER => (3, Int64),
-                PATTERN => (2, Bool))
+        COMPLEX => (4, ComplexF64),
+        INTEGER => (3, Int64),
+        PATTERN => (2, Bool))
 
     ty, T = get(FMAP, field) do
-            parserr("Matrixmarket: unsupported field $field (only real/complex/pattern)")
+        parserr("Matrixmarket: unsupported field $field (only real/complex/pattern)")
     end
 
     SMAP = Dict(GENERAL => (1, 0, Any),
-                SYMMETRIC => (0, 1, Symmetric),
-                SKEW_SYMMETRIC => (1, 1, Array),
-                HERMITIAN => (0, 1, Hermitian))
+        SYMMETRIC => (0, 1, Symmetric),
+        SKEW_SYMMETRIC => (1, 1, Array),
+        HERMITIAN => (0, 1, Hermitian))
 
     p1, pc, wrapper = get(SMAP, symm) do
         parserr("Matrixmarket: unsupported symmetry $symm (general/symmetric/hermitian,skew-symmetric)")
@@ -90,7 +90,7 @@ function mmread_matrix(file::IO, line, form, field, symm)
         for c = 1:n
             for r = (pc*c+p1):m
                 p, v = parsenext(T, b, p)
-                result[r,c] = v
+                result[r, c] = v
             end
         end
     else
@@ -117,7 +117,7 @@ function parseloop!(::Val{4}, c::Vector{UInt8}, rv, cv, vv::Vector{T}) where T<:
     end
 end
 
-function parseloop!(::Val{3}, c::Vector{UInt8}, rv, cv, vv::Vector{T}) where T <:Real
+function parseloop!(::Val{3}, c::Vector{UInt8}, rv, cv, vv::Vector{T}) where T<:Real
     nz = length(rv)
     p = 1
     for i = 1:nz
@@ -157,7 +157,7 @@ three input vectors of equal lengths.
 mksparse(m, n, rv, cv, vv) = mksparse!(m, n, rv, copy(cv), vv)
 
 function mksparse!(m::Integer, n::Integer, rv::AbstractVector{Ti}, cv::AbstractVector{Ti},
-                  vv::AbstractVector{Tv}) where {Ti<:Integer,Tv<:Number}
+    vv::AbstractVector{Tv}) where {Ti<:Integer,Tv<:Number}
 
     nz = length(rv)
     length(cv) == nz == length(vv) || argerr("all vectors need same length")
@@ -211,7 +211,7 @@ function colval(A::SparseMatrixCSC{Tv,Ti}) where {Tv,Ti}
     cv = Vector{Ti}(undef, nz)
     colptr = A.colptr
     for j = 1:A.n
-        for i = colptr[j]:colptr[j+1]-1
+        for i = colptr[j]:(colptr[j+1]-1)
             cv[i] = j
         end
     end
@@ -239,7 +239,7 @@ return info comment strings for MatrixMarket format files
 function mmreadcomment(filename::AbstractString)
     io = IOBuffer()
     mark(io)
-    open(filename,"r") do mmfile
+    open(filename, "r") do mmfile
         skip = 0
         while !eof(mmfile)
             s = readline(mmfile)
@@ -262,56 +262,56 @@ Read header information from mtx file.
 function mmreadheader(file::AbstractString)
     if isfile(file)
         open(file) do io
-          if stat(io).size == 0
-            return nothing
-          end
-          line = lowercase(readline(io))
-          while true
-            token = split(line)
-            if length(token) >= 4 &&
-                token[1] == MATRIXM &&
-                token[2] == MATRIX &&
-                token[3] in [COORD, ARRAY]
+            if stat(io).size == 0
+                return nothing
+            end
+            line = lowercase(readline(io))
+            while true
+                token = split(line)
+                if length(token) >= 4 &&
+                    token[1] == MATRIXM &&
+                    token[2] == MATRIX &&
+                    token[3] in [COORD, ARRAY]
 
-                hdr = Dict{Symbol,Any}()
-                field = :none
-                while startswith(line, '%') || isempty(strip(line))
-                    field = push_hdr!(hdr, line, field)
-                    eof(io) && daterr("MatrixMarket file '$file' has no size line")
-                    line = readline(io)
-                end
-                res = try parseint(line) catch; [] end
-                if length(res) != (token[3] == COORD ? 3 : 2)
-                    daterr("MatrixMarket file '$file' invalid sizes: '$line'")
-                end
-                hdr[:m] = res[1]
-                hdr[:n] = res[2]
-                length(res) >= 3 && (hdr[:nz] = res[3])
-                hdr[:format] = token[3]
-                hdr[:field] = token[4]
-                hdr[:symmetry] = token[5]
-                if haskey(hdr, :notes)
-                    hdr[:notes] = join(wordlist(String(take!(hdr[:notes]))), ' ')
-                end
-                if haskey(hdr, :date)
-                    val = hdr[:date]
-                    hdr[:date] = isempty(val) ? 0 : parse(Int, hdr[:date])
-                end
-                if length(hdr) >= 6 && get(hdr, :nz, 0) > 0
-                    return hdr
-                else
-                    while !eof(io) && !startswith(line, '%')
+                    hdr = Dict{Symbol,Any}()
+                    field = :none
+                    while startswith(line, '%') || isempty(strip(line))
+                        field = push_hdr!(hdr, line, field)
+                        eof(io) && daterr("MatrixMarket file '$file' has no size line")
                         line = readline(io)
                     end
-                    if eof(io)
-                        return hdr
+                    res = try parseint(line) catch; [] end
+                    if length(res) != (token[3] == COORD ? 3 : 2)
+                        daterr("MatrixMarket file '$file' invalid sizes: '$line'")
                     end
-                    line = lowercase(line)
+                    hdr[:m] = res[1]
+                    hdr[:n] = res[2]
+                    length(res) >= 3 && (hdr[:nz] = res[3])
+                    hdr[:format] = token[3]
+                    hdr[:field] = token[4]
+                    hdr[:symmetry] = token[5]
+                    if haskey(hdr, :notes)
+                        hdr[:notes] = join(wordlist(String(take!(hdr[:notes]))), ' ')
+                    end
+                    if haskey(hdr, :date)
+                        val = hdr[:date]
+                        hdr[:date] = isempty(val) ? 0 : parse(Int, hdr[:date])
+                    end
+                    if length(hdr) >= 6 && get(hdr, :nz, 0) > 0
+                        return hdr
+                    else
+                        while !eof(io) && !startswith(line, '%')
+                            line = readline(io)
+                        end
+                        if eof(io)
+                            return hdr
+                        end
+                        line = lowercase(line)
+                    end
+                else
+                    daterr("file '$file' is not a MatrixMarket file")
                 end
-            else
-                daterr("file '$file' is not a MatrixMarket file")
             end
-          end
         end
     else
         nothing
@@ -325,7 +325,7 @@ Separate words is string by spaces and delimiters.
 Return list of unique words, which can be used as keywords.
 """
 function wordlist(s::AbstractString)
-    list = unique!(split(s, r"[][\s(){}`\"'*]", keepempty = false))
+    list = unique!(split(s, r"[][\s(){}`\"'*]", keepempty=false))
     list = replace.(list, Ref(r"[.:,;']$" => ""))
     # remove all lowercase words with less than ... chars
     list = filter!(x->!(length(x)<4 && all(islowercase.(collect(x))) || length(x) < 2), list)
@@ -336,7 +336,7 @@ function push_hdr!(hdr, line::AbstractString, field::Symbol)
     isempty(strip(line)) && return field
     if field == :notes
         if !startswith(line, "%---")
-            println(get!(hdr, field) do; IOBuffer() end, strip(line[2:end]))
+            println(get!(hdr, field) do ; IOBuffer() end, strip(line[2:end]))
         end
         return field
     end
@@ -374,7 +374,7 @@ function _parsenext(v::Vector{UInt8}, p1::Int)
     n = length(v)
     c = v[i]
     while c == 0x20 || c == 0x0a || c == 0x0d || c == 0x09
-        c = v[i += 1]
+        c = v[i+=1]
     end
     n0 = i
     if c == UInt8('+')
@@ -405,7 +405,7 @@ function _parsenext(v::Vector{UInt8}, p1::Int)
         ne += 1
     end
     i > ne || parserr("Invalid decimal number: '$(String(v[n0:min(end,n0+5)]))'")
-    if i > ne && ( c == UInt8('e') || c == UInt8('E') )
+    if i > ne && (c == UInt8('e') || c == UInt8('E'))
         c = _byteat(v, i += 1, n)
         if c == UInt8('+')
             esig = 1
@@ -451,11 +451,11 @@ function parsenext(T::Type{<:AbstractFloat}, v::Vector{UInt8}, p1::Int)
             T(daccu) / exp10(-eaccu)
         else
             sig = 1
-            parse(T, String(view(v, p1:i-1)))
+            parse(T, String(view(v, p1:(i-1))))
         end
     else
         sig = 1
-        parse(T, String(view(v, p1:i-1)))
+        parse(T, String(view(v, p1:(i-1))))
     end
     i, (sig < 0 ? -f : f)
 end
