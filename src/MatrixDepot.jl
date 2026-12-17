@@ -118,6 +118,7 @@ function init(;ignoredb::Bool=false)
     @info("verify download of index files...")
     downloadindices(MATRIX_DB, ignoredb=ignoredb)
     @info("used remote sites are $(remote_name(preferred(SSRemoteType))) and $(remote_name(preferred(MMRemoteType)))")
+    @info("local data_dir is '$(data_dir())'")
     nothing
 end
 

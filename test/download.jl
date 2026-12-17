@@ -32,6 +32,9 @@ MatrixDepot.update()
 @test loadinfo(MatrixDepot.mdata("Bates/Chem97Zt")) == 1
 @test length(string(mdinfo("Bates/Chem97Zt"))) == 447
 
+# PR #167 replace invalid chars in mdinfo texts by '?'
+@test contains(string(mdinfo("misc/qcd/conf5.0-00l4x4-1400")), "Bj?rn")
+
 # metadata access with old interface
 @test MatrixDepot.metareader(mdopen("Pajek/Journals"), "Journals.mtx") !== nothing
 @test_throws DataError MatrixDepot.metareader(mdopen("*/1138_bus"), "1138_bus_b")
