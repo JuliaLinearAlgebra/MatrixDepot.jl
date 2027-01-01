@@ -2,6 +2,23 @@
 
 import MatrixDepot: load, loadinfo, loadsvd
 
+@testset "database readers keep their snapshot" begin
+    mktempdir() do dir
+        withenv("MATRIXDEPOT_DATA" => dir) do
+            db = MatrixDepot.MatrixDatabase()
+            db.data["hilb"] = MatrixDepot.MATRIX_DB.data["hilb"]
+            MatrixDepot.writedb(db)
+            path = MatrixDepot.dbpath(db)
+            open(path) do reader
+                original = read(reader)
+                MatrixDepot.writedb(MatrixDepot.MatrixDatabase())
+                @test read(seekstart(reader)) == original
+                @test isempty(MatrixDepot.readdb(MatrixDepot.MatrixDatabase()).data)
+            end
+        end
+    end
+end
+
 # for test coverage
 MatrixDepot.update()
 
