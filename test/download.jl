@@ -2,6 +2,31 @@
 
 import MatrixDepot: load, loadinfo, loadsvd
 
+@testset "database readers keep their snapshot" begin
+    mktempdir() do dir
+        withenv("MATRIXDEPOT_DATA" => dir) do
+            db = MatrixDepot.MatrixDatabase()
+            db.data["hilb"] = MatrixDepot.MATRIX_DB.data["hilb"]
+            MatrixDepot.writedb(db)
+            path = MatrixDepot.dbpath(db)
+            open(path) do reader
+                original = read(reader)
+                if Sys.iswindows()
+                    # An open file cannot be replaced: the writer gives up and leaves it whole.
+                    @test_throws Base.IOError MatrixDepot.writedb(MatrixDepot.MatrixDatabase())
+                    @test read(seekstart(reader)) == original
+                    # The writer succeeds once the reader closes.
+                    @async (sleep(0.5); close(reader))
+                end
+                MatrixDepot.writedb(MatrixDepot.MatrixDatabase())
+                Sys.iswindows() || @test read(seekstart(reader)) == original
+                @test isempty(MatrixDepot.readdb(MatrixDepot.MatrixDatabase()).data)
+                @test readdir(dir) == [basename(path)]
+            end
+        end
+    end
+end
+
 # for test coverage
 MatrixDepot.update()
 

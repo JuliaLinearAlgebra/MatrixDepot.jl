@@ -39,8 +39,27 @@ function writedb(db::MatrixDatabase)
     dbx_data = filter(((key, val),) -> !(val isa GeneratedMatrixData{:U}), db.data)
     dbx_aliases = filter(((_, key),) -> !(db.data[key] isa GeneratedMatrixData{:U}), db.aliases)
     dbx = MatrixDatabase(dbx_data, dbx_aliases)
-    jldopen(cachedb, "w") do io
-        write(io, DBTAG, dbx)
+    # Other processes may have the old database memory-mapped. Publish only a closed file.
+    mktempdir(dirname(cachedb)) do dir
+        tmp = joinpath(dir, basename(cachedb))
+        jldopen(tmp, "w") do io
+            write(io, DBTAG, dbx)
+        end
+        isfile(cachedb) && chmod(tmp, filemode(cachedb) & 0o777)
+        # Windows refuses to replace a file while a reader has it open, so retry on sharing errors.
+        if Sys.iswindows()
+            retry(
+                Base.Filesystem.rename;
+                delays = ExponentialBackOff(n = 200, max_delay = 0.1),
+                check = (s, err) -> (
+                    s,
+                    err isa Base.IOError &&
+                        err.code in (Base.UV_EACCES, Base.UV_EBUSY, Base.UV_EPERM),
+                ),
+            )(tmp, cachedb)
+        else
+            Base.Filesystem.rename(tmp, cachedb)
+        end
     end
     nothing
 end
