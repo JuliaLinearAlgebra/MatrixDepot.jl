@@ -46,7 +46,20 @@ function writedb(db::MatrixDatabase)
             write(io, DBTAG, dbx)
         end
         isfile(cachedb) && chmod(tmp, filemode(cachedb) & 0o777)
-        Base.Filesystem.rename(tmp, cachedb)
+        # Windows refuses to replace a file while a reader has it open, so retry on sharing errors.
+        if Sys.iswindows()
+            retry(
+                Base.Filesystem.rename;
+                delays = ExponentialBackOff(n = 200, max_delay = 0.1),
+                check = (s, err) -> (
+                    s,
+                    err isa Base.IOError &&
+                        err.code in (Base.UV_EACCES, Base.UV_EBUSY, Base.UV_EPERM),
+                ),
+            )(tmp, cachedb)
+        else
+            Base.Filesystem.rename(tmp, cachedb)
+        end
     end
     nothing
 end
